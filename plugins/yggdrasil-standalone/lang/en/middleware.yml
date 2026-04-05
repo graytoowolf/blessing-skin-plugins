@@ -1,0 +1,2 @@
+content-type: Content-Type must be application/json
+throttle: 'Too many requests, please wait :s seconds'

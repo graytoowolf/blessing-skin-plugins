@@ -1,0 +1,15 @@
+title: Yggdrasil API Access Log
+header:
+  action: Action
+  params: Parameters
+  time: Time
+actions:
+  authenticate: Authenticate
+  refresh: Refresh Token
+  validate: Validate Token
+  signout: Sign Out
+  invalidate: Invalidate Token
+  join: Join Server
+  has_joined: Check Join Status
+show-details: View Details
+no-records: No records

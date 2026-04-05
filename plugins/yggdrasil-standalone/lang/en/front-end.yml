@@ -1,0 +1,4 @@
+select-profile:
+  no-available-profiles: You have no available profiles to authorize. Please create one first.
+  select-profile: Select Profile
+  select-profile-dropdown-hidden: Click to select a profile...

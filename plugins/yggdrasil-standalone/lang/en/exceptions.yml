@@ -1,0 +1,31 @@
+token:
+  invalid: Invalid AccessToken, please re-login
+  not-match: ClientToken does not match AccessToken, please re-login
+  missing: AccessToken not provided
+  bearer: Bearer token is expired or invalid.
+  no-selected-profile: This token is not bound to a profile, please specify one when refreshing
+
+user:
+  banned: You have been banned, please contact site admin
+  no-available-profiles: You have no available profiles, please create one in player management
+  not-verified: Your email has not been verified, please verify it first
+
+player:
+  not-exist: Requested profile does not exist
+  not-match: Requested profile does not match the bound profile
+  owner: Requested profile does not belong to this user
+  query-max: 'Maximum :count profiles per request'
+
+auth:
+  empty: Email or password is empty
+  not-match: Incorrect username or password
+
+illegal: Illegal request parameters
+
+yggc:
+  authserver-disabled: Traditional login is disabled, please use Yggdrasil Connect
+  invalid-client-id: Personal access client ID is invalid, contact site admin
+  authorization-code-invalid: Authorization code is invalid or expired
+  callback-request-invalid: Invalid request parameters
+  access-denied: User denied the authorization request
+  invalid-scope: Invalid scope requested

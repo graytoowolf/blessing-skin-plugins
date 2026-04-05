@@ -1,0 +1,10 @@
+openid: Read user identifier
+profile: Read user profile
+offline-access: Keep granted access
+
+player-profiles:
+  read: Read all player profiles
+  select: Read selected player profile
+
+server:
+  join: Join multiplayer with selected profile in Minecraft

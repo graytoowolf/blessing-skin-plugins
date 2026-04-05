@@ -1,0 +1,5 @@
+title: Yggdrasil API Quick Config
+url: Your site's Yggdrasil API URL
+tip: Copy this URL to your authlib-injector configuration.
+button: Copy URL
+guide: Setup Guide

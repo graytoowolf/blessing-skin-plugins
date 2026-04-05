@@ -1,0 +1,43 @@
+{% extends 'admin.base' %}
+
+{% block title %}{{ trans('LittleSkin\\YggdrasilStandalone::config.title') }}{% endblock %}
+
+{% block content %}
+  <style>
+    textarea {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+  </style>
+
+  <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i>&nbsp;&nbsp;本插件为独立版 Yggdrasil Connect，无需部署外部 Janus 服务。OpenID Connect 功能已内嵌。</div>
+  <div class="row">
+    <div class="col-md-6">
+      {{ forms.common|raw }}
+    </div>
+    <div class="col-md-6">
+      <div class="card card-success">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fa fa-star"></i> API Root</h3>
+        </div>
+        <div class="card-body">
+          <p>{{ trans('LittleSkin\\YggdrasilStandalone::config.url.label') }}<code>{{ url('api/yggdrasil') }}</code></p>
+          <p>{{ trans('LittleSkin\\YggdrasilStandalone::config.url.notice') }}</p>
+        </div>
+      </div>
+
+      <div class="card card-info">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fa fa-key"></i> OpenID Connect</h3>
+        </div>
+        <div class="card-body">
+          <p>Discovery Document: <code>{{ url('.well-known/openid-configuration') }}</code></p>
+          <p>JWKS Endpoint: <code>{{ url('.well-known/jwks.json') }}</code></p>
+          <p>Userinfo Endpoint: <code>{{ url('yggc/userinfo') }}</code></p>
+        </div>
+      </div>
+
+      {{ forms.oidc|raw }}
+      {{ forms.keypair|raw }}
+    </div>
+  </div>
+{% endblock %}

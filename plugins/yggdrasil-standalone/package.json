@@ -1,0 +1,23 @@
+{
+    "name": "yggdrasil-standalone",
+    "version": "1.0.0",
+    "title": "Yggdrasil Standalone",
+    "description": "LittleSkin\\YggdrasilStandalone::config.plugin-description",
+    "author": "Standalone",
+    "namespace": "LittleSkin\\YggdrasilStandalone",
+    "require": {
+        "blessing-skin-server": "^6",
+        "php": "^8.1"
+    },
+    "enchants": {
+        "config": "Controllers\\ConfigController",
+        "icon": {
+            "fa": "khanda",
+            "bg": "success"
+        },
+        "conflicts": {
+            "yggdrasil-connect": "*",
+            "yggdrasil-api": "*"
+        }
+    }
+}

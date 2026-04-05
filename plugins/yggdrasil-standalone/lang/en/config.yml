@@ -1,0 +1,64 @@
+plugin-description: Standalone Yggdrasil Connect plugin with built-in OIDC Provider. No external Janus deployment required.
+read-readme-first: This is a standalone Yggdrasil Connect plugin that does not require Janus. Please run <code>php artisan yggc:create-personal-access-client</code> before enabling.
+title: Yggdrasil Standalone Configuration
+
+url:
+  label: Your site's Yggdrasil API URL:
+  notice: Please confirm this URL is accessible before configuring authlib-injector.
+
+common:
+  title: General Settings
+  ygg_uuid_algorithm:
+    title: UUID Algorithm
+    v3: 'Version 3: Consistent with offline player UUIDs'
+    v4: 'Version 4: Randomly generated (do not select if offline login compatibility is needed)'
+    hint: Select Version 3 for best compatibility with offline servers.
+  ygg_token_expire_1:
+    title: Token Temporary Expiry Time
+  ygg_token_expire_2:
+    title: Token Full Expiry Time
+    description: Specify token "temporary expiry" and "full expiry" times in seconds
+  ygg_tokens_limit:
+    title: Token Limit
+    description: Maximum number of tokens per user
+  ygg_rate_limit:
+    title: Login/Logout Rate Limit
+    hint: Minimum interval between operations (milliseconds)
+  ygg_skin_domain:
+    title: Additional Skin Domain Whitelist
+    description: Only textures from domains in this list can be loaded. Site URL and current URL are whitelisted by default. Separate additional domains with commas.
+  ygg_search_profile_max:
+    title: Batch Profile Query Limit
+    hint: Maximum number of profiles per request
+  ygg_show_config_section:
+    title: Show Quick Config Section
+    label: Show quick config widget on user center homepage
+  ygg_enable_ali:
+    title: API Location Indication
+    label: Enable API Location Indication (ALI)
+
+keypair:
+  title: Keypair Configuration
+  ygg_private_key:
+    title: OpenSSL Private Key
+    hint: Just fill in the PEM format private key, public key will be auto-generated.
+    generate: Generate Key
+    submit: Save Key
+    message: Use the button below to auto-generate a compliant private key.
+    valid: Private key is valid.
+    invalid: Invalid private key, please check and reconfigure.
+
+rsa:
+  invalid: Invalid RSA private key, please visit plugin config page to reset
+  length: RSA private key must be at least 4096 bits
+
+oidc:
+  disable_authserver:
+    title: Disable Auth Server
+    hint: APIs under /authserver
+    label: Disable Yggdrasil API Auth Server
+    description: |
+      When disabled, users cannot log in via traditional username/password method and must use Yggdrasil Connect.<br>
+      If not disabled, ensure you have created a personal access client and set <code>PASSPORT_PERSONAL_ACCESS_CLIENT_ID</code> in <code>.env</code>.
+    empty-client-id: Auth Server is enabled but <code>PASSPORT_PERSONAL_ACCESS_CLIENT_ID</code> is not set. Please configure it in your <code>.env</code> file.
+    invalid-client-id: <code>PASSPORT_PERSONAL_ACCESS_CLIENT_ID</code> is not a personal access client. Please create one and update the value.

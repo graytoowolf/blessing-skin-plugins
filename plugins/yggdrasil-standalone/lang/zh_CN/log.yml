@@ -1,0 +1,15 @@
+title: Yggdrasil API 访问日志
+header:
+  action: 操作
+  params: 参数
+  time: 时间
+actions:
+  authenticate: 登录
+  refresh: 刷新令牌
+  validate: 验证令牌
+  signout: 登出
+  invalidate: 吊销令牌
+  join: 加入服务器
+  has_joined: 检查加入状态
+show-details: 查看详情
+no-records: 暂无记录

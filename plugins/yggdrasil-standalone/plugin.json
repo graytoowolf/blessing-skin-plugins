@@ -1,0 +1,5 @@
+{
+    "name": "yggdrasil-standalone",
+    "namespace": "LittleSkin\\YggdrasilStandalone",
+    "description": "独立版 Yggdrasil Connect 插件，内嵌 OIDC Provider，无需部署外部 Janus 服务。实现 Yggdrasil 服务端技术规范与完整的 OpenID Connect 协议支持。"
+}
