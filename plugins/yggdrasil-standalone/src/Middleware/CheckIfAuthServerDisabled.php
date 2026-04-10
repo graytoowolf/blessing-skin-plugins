@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
 
@@ -11,7 +11,7 @@ class CheckIfAuthServerDisabled
         if (option('ygg_disable_authserver') === 'true') {
             return json([
                 'error' => 'ForbiddenOperationException',
-                'errorMessage' => trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.authserver-disabled'),
+                'errorMessage' => trans('YggdrasilStandalone::exceptions.yggc.authserver-disabled'),
             ]);
         }
 

@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Exceptions\OAuth;
+namespace YggdrasilStandalone\Exceptions\OAuth;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
-use LittleSkin\YggdrasilStandalone\Exceptions\BaseException;
+use YggdrasilStandalone\Exceptions\BaseException;
 
 abstract class OAuthException extends BaseException
 {

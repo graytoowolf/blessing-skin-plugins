@@ -1,15 +1,15 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use LittleSkin\YggdrasilStandalone\Exceptions\OAuth\InsufficientScopeException;
-use LittleSkin\YggdrasilStandalone\Exceptions\OAuth\InvalidTokenException;
-use LittleSkin\YggdrasilStandalone\Exceptions\OAuth\UnauthorizedException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Models\AccessToken;
+use YggdrasilStandalone\Exceptions\OAuth\InsufficientScopeException;
+use YggdrasilStandalone\Exceptions\OAuth\InvalidTokenException;
+use YggdrasilStandalone\Exceptions\OAuth\UnauthorizedException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Models\AccessToken;
 
 class CheckBearerTokenOAuth
 {

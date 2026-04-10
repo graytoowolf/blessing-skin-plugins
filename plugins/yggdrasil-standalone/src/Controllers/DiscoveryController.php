@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
-use LittleSkin\YggdrasilStandalone\Services\OidcService;
+use YggdrasilStandalone\Services\OidcService;
 
 class DiscoveryController extends Controller
 {

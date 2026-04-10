@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone;
+namespace YggdrasilStandalone;
 
 class Scope
 {

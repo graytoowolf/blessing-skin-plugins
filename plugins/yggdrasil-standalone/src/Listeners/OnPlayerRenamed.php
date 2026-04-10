@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Listeners;
+namespace YggdrasilStandalone\Listeners;
 
 use App\Models\Player;
 use Illuminate\Support\Facades\Cache;
-use LittleSkin\YggdrasilStandalone\Models\UUID;
+use YggdrasilStandalone\Models\UUID;
 
 class OnPlayerRenamed
 {

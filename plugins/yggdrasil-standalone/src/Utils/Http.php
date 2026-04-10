@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Utils;
+namespace YggdrasilStandalone\Utils;
 
 class Http
 {

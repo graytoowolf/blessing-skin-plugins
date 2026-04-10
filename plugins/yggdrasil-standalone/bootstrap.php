@@ -10,12 +10,12 @@ use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passport\Passport;
-use LittleSkin\YggdrasilStandalone\Console\CreatePersonalAccessClient;
-use LittleSkin\YggdrasilStandalone\Console\FixUUIDTable;
-use LittleSkin\YggdrasilStandalone\Models\AccessToken;
-use LittleSkin\YggdrasilStandalone\Models\UUID;
-use LittleSkin\YggdrasilStandalone\Observers\UserObserver;
-use LittleSkin\YggdrasilStandalone\Scope;
+use YggdrasilStandalone\Console\CreatePersonalAccessClient;
+use YggdrasilStandalone\Console\FixUUIDTable;
+use YggdrasilStandalone\Models\AccessToken;
+use YggdrasilStandalone\Models\UUID;
+use YggdrasilStandalone\Observers\UserObserver;
+use YggdrasilStandalone\Scope;
 
 require __DIR__.'/src/Utils/helpers.php';
 
@@ -57,7 +57,7 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
 
     if (option('ygg_show_config_section')) {
         $filter->add('grid:user.index', function ($grid) {
-            $grid['widgets'][0][0][] = 'LittleSkin\YggdrasilStandalone::dnd';
+            $grid['widgets'][0][0][] = 'YggdrasilStandalone::dnd';
 
             return $grid;
         });
@@ -75,19 +75,19 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
             AccessToken::revokeAllForUser($user);
         }
     });
-    $events->listen('player.added', 'LittleSkin\\YggdrasilStandalone\\Listeners\\OnPlayerAdded@handle');
-    $events->listen('player.renamed', 'LittleSkin\\YggdrasilStandalone\\Listeners\\OnPlayerRenamed@handle');
+    $events->listen('player.added', 'YggdrasilStandalone\Listeners\OnPlayerAdded@handle');
+    $events->listen('player.renamed', 'YggdrasilStandalone\Listeners\OnPlayerRenamed@handle');
 
     if (env('YGG_VERBOSE_LOG')) {
         Hook::addMenuItem('admin', 4, [
-            'title' => 'LittleSkin\\YggdrasilStandalone::log.title',
+            'title' => 'YggdrasilStandalone::log.title',
             'link' => 'admin/yggdrasil-log',
             'icon' => 'fa-history',
         ]);
     }
 
     Hook::addRoute(function () {
-        Route::namespace('LittleSkin\YggdrasilStandalone\Controllers')
+        Route::namespace('YggdrasilStandalone\Controllers')
             ->group(function () {
                 Route::prefix('api/yggdrasil')->group(__DIR__.'/routes.php');
 
@@ -110,9 +110,25 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
                     Route::post('select-profile', 'AuthorizationController@selectProfile');
                     Route::post('cancel', 'AuthorizationController@cancel')
                         ->name('yggc.cancel');
+
+                    Route::get('device', 'DeviceFlowController@showVerify')
+                        ->name('yggc.device');
+                    Route::post('device', 'DeviceFlowController@verify')
+                        ->name('yggc.device.verify');
+                    Route::get('device/select-profile', 'DeviceFlowController@showSelectProfile')
+                        ->name('yggc.device.select-profile');
+                    Route::post('device/select-profile', 'DeviceFlowController@selectProfile');
+                    Route::get('device/result', 'DeviceFlowController@result')
+                        ->name('yggc.device.result');
                 });
 
-                Route::middleware(['api', 'LittleSkin\YggdrasilStandalone\Middleware\CheckBearerTokenOAuth:'.Scope::OPENID])
+                Route::post('yggc/devicecode', 'DeviceFlowController@deviceCode')
+                    ->name('yggc.devicecode');
+
+                Route::post('yggc/device/token', 'DeviceFlowController@token')
+                    ->name('yggc.device.token');
+
+                Route::middleware(['api', 'YggdrasilStandalone\Middleware\CheckBearerTokenOAuth:'.Scope::OPENID])
                     ->get('yggc/userinfo', 'OIDCController@getUserInfo');
 
                 Route::get('.well-known/openid-configuration', 'DiscoveryController@discovery');
@@ -120,13 +136,13 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
             });
     });
 
-    Hook::pushMiddleware('LittleSkin\\YggdrasilStandalone\\Middleware\\HandleCors');
+    Hook::pushMiddleware('YggdrasilStandalone\Middleware\HandleCors');
 
     if (option('ygg_enable_ali')) {
-        Hook::pushMiddleware('LittleSkin\YggdrasilStandalone\Middleware\AddApiIndicationHeader');
+        Hook::pushMiddleware('YggdrasilStandalone\Middleware\AddApiIndicationHeader');
     }
 
     if ($request->is('yggc/authorize') || $request->is('yggc/select-profile')) {
-        Hook::pushMiddleware('LittleSkin\YggdrasilStandalone\Middleware\CheckIfScopeValid');
+        Hook::pushMiddleware('YggdrasilStandalone\Middleware\CheckIfScopeValid');
     }
 };

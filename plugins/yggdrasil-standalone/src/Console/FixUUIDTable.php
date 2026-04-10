@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Console;
+namespace YggdrasilStandalone\Console;
 
 use App\Models\Player;
 use Illuminate\Console\Command;

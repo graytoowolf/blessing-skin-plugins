@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
-use LittleSkin\YggdrasilStandalone\Exceptions\OAuth\InvalidScopeException;
-use LittleSkin\YggdrasilStandalone\Scope;
+use YggdrasilStandalone\Exceptions\OAuth\InvalidScopeException;
+use YggdrasilStandalone\Scope;
 
 class CheckIfScopeValid
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
 
@@ -11,7 +11,7 @@ class CheckContentType
         if (!$request->isJson()) {
             return json([
                 'error' => 'Unsupported Media Type',
-                'errorMessage' => trans('LittleSkin\YggdrasilStandalone::middleware.content-type'),
+                'errorMessage' => trans('YggdrasilStandalone::middleware.content-type'),
             ]);
         }
 

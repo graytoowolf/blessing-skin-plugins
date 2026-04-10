@@ -2,3 +2,35 @@ select-profile:
   no-available-profiles: You have no available profiles to authorize. Please create one first.
   select-profile: Select Profile
   select-profile-dropdown-hidden: Click to select a profile...
+  select-desc: Select the game profile to use for this authorization
+  available-profiles: Available Profiles
+  confirm: Confirm Selection
+
+device:
+  verify-title: Device Verification
+  enter-code: Enter the code displayed on your device
+  continue: Continue
+  code-label: Enter Verification Code
+  code-hint: The verification code is displayed on your device or application in the format XXXX-XXXX
+  invalid-code: Invalid verification code
+  code-used: This verification code has already been used
+  code-expired: This verification code has expired
+  confirm-title: Confirm Authorization
+  verify-app: Verify the app requesting access to your account
+  verified-app: Verified App
+  requesting-access: is requesting access to your account
+  permissions: Requested Permissions
+  your-code: Your verification code
+  allow: Allow
+  deny: Deny
+  result-title: Verification Result
+  success: Authorization Successful!
+  return-to-app: You can now return to the application to continue
+  denied: Authorization Denied
+  denied-message: You have denied this authorization request
+  no-profiles: No Available Profiles
+  no-profiles-message: You have no available game profiles to complete authorization
+  unknown-status: Unknown status
+  close-window: You can close this window
+  security-tip: Security Notice
+  security-desc: Only authorize if you initiated this request. Deny if you did not make this request.

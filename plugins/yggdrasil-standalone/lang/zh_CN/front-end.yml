@@ -2,3 +2,35 @@ select-profile:
   no-available-profiles: 你没有可用的角色，无法授权。请先前往角色管理页面创建角色。
   select-profile: 选择角色
   select-profile-dropdown-hidden: 点击选择角色…
+  select-desc: 请选择要用于此次授权的游戏角色
+  available-profiles: 可用角色
+  confirm: 确认选择
+
+device:
+  verify-title: 设备验证
+  enter-code: 请输入显示在设备上的代码
+  continue: 继续
+  code-label: 输入验证码
+  code-hint: 验证码显示在您的设备或应用程序上，格式为 XXXX-XXXX
+  invalid-code: 无效的验证码
+  code-used: 此验证码已被使用
+  code-expired: 此验证码已过期
+  confirm-title: 确认授权
+  verify-app: 验证应用程序请求访问您的账户
+  verified-app: 已验证应用
+  requesting-access: 正在请求访问您的账户
+  permissions: 请求的权限
+  your-code: 您的验证码
+  allow: 允许
+  deny: 拒绝
+  result-title: 验证结果
+  success: 授权成功！
+  return-to-app: 您现在可以返回应用程序继续操作
+  denied: 授权已拒绝
+  denied-message: 您已拒绝此授权请求
+  no-profiles: 没有可用角色
+  no-profiles-message: 您没有可用的游戏角色，无法完成授权
+  unknown-status: 未知状态
+  close-window: 您可以关闭此窗口
+  security-tip: 安全提示
+  security-desc: 仅在您主动发起此请求时授权。如果您没有进行此操作，请拒绝授权。

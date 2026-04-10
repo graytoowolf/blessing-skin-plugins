@@ -306,4 +306,4 @@ YGG_VERBOSE_LOG_DAYS=7
 
 MIT License
 
-Copyright (c) 2025-present. Based on [yggdrasil-connect](https://github.com/bs-community/blessing-skin-plugins/tree/master/plugins/yggdrasil-connect) by LittleSkin.
+Copyright (c) 2025-present. Based on [yggdrasil-connect](https://github.com/bs-community/blessing-skin-plugins/tree/master/plugins/yggdrasil-connect).

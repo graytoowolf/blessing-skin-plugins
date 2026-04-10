@@ -1,0 +1,83 @@
+{% extends 'auth.base' %}
+
+{% block title %}{{ trans('YggdrasilStandalone::front-end.device.result-title') }}{% endblock %}
+
+{% block content %}
+{% include 'YggdrasilStandalone::shared-styles' %}
+
+<div class="device-auth-container">
+    {% if status == 'success' %}
+    <div class="result-card success">
+        <div class="result-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <h3 class="result-title">{{ trans('YggdrasilStandalone::front-end.device.success') }}</h3>
+        <p class="result-description">{{ trans('YggdrasilStandalone::front-end.device.return-to-app') }}</p>
+    </div>
+
+    <div class="action-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>{{ trans('YggdrasilStandalone::front-end.device.close-window') }}</div>
+    </div>
+
+    {% elseif status == 'denied' %}
+    <div class="result-card denied">
+        <div class="result-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </div>
+        <h3 class="result-title">{{ trans('YggdrasilStandalone::front-end.device.denied') }}</h3>
+        <p class="result-description">{{ trans('YggdrasilStandalone::front-end.device.denied-message') }}</p>
+    </div>
+
+    <div class="action-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>{{ trans('YggdrasilStandalone::front-end.device.close-window') }}</div>
+    </div>
+
+    {% elseif status == 'no_profiles' %}
+    <div class="result-card warning">
+        <div class="result-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+        </div>
+        <h3 class="result-title">{{ trans('YggdrasilStandalone::front-end.device.no-profiles') }}</h3>
+        <p class="result-description">{{ trans('YggdrasilStandalone::front-end.device.no-profiles-message') }}</p>
+        <a href="{{ url('/user/player') }}" class="btn-action btn-purple">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            {{ trans('general.player-manage') }}
+        </a>
+    </div>
+
+    {% else %}
+    <div class="result-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 2px solid #e2e8f0;">
+        <div class="result-icon" style="background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); box-shadow: 0 8px 24px rgba(148, 163, 184, 0.3);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+        </div>
+        <h3 class="result-title" style="color: #475569;">{{ trans('YggdrasilStandalone::front-end.device.unknown-status') }}</h3>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

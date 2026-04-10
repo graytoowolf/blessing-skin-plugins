@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil;
+namespace YggdrasilStandalone\Exceptions\Yggdrasil;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
-use LittleSkin\YggdrasilStandalone\Exceptions\BaseException;
+use YggdrasilStandalone\Exceptions\BaseException;
 
 abstract class YggdrasilException extends BaseException
 {

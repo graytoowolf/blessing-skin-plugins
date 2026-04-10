@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Exceptions\OAuth;
+namespace YggdrasilStandalone\Exceptions\OAuth;
 
 class InvalidTokenException extends OAuthException
 {

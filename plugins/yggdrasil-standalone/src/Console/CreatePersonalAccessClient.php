@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Console;
+namespace YggdrasilStandalone\Console;
 
 use Illuminate\Console\Command;
 use Laravel\Passport\ClientRepository;

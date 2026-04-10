@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil;
+namespace YggdrasilStandalone\Exceptions\Yggdrasil;
 
 class NotFoundException extends YggdrasilException
 {

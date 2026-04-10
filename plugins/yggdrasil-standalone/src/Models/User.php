@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Models;
+namespace YggdrasilStandalone\Models;
 
 use App\Models\User as BaseUser;
 use Ramsey\Uuid\Uuid as RamseyUuid;

@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Listeners;
+namespace YggdrasilStandalone\Listeners;
 
 use App\Models\Player;
 use Illuminate\Support\Facades\DB;
-use LittleSkin\YggdrasilStandalone\Models\UUID;
+use YggdrasilStandalone\Models\UUID;
 use Ramsey\Uuid\Uuid as RamseyUuid;
 
 class OnPlayerAdded

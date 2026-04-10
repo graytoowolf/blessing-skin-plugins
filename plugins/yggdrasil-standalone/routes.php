@@ -5,15 +5,15 @@ use Illuminate\Support\Facades\Route;
 Route::any('', 'ConfigController@hello');
 
 Route::prefix('authserver')
-    ->middleware(['LittleSkin\YggdrasilStandalone\Middleware\CheckContentType', 'LittleSkin\YggdrasilStandalone\Middleware\CheckIfAuthServerDisabled'])
+    ->middleware(['YggdrasilStandalone\Middleware\CheckContentType', 'YggdrasilStandalone\Middleware\CheckIfAuthServerDisabled'])
     ->group(function () {
-        Route::middleware(['LittleSkin\YggdrasilStandalone\Middleware\CheckLoginCredentials', 'LittleSkin\YggdrasilStandalone\Middleware\Throttle'])
+        Route::middleware(['YggdrasilStandalone\Middleware\CheckLoginCredentials', 'YggdrasilStandalone\Middleware\Throttle'])
             ->group(function () {
                 Route::post('authenticate', 'AuthController@authenticate');
                 Route::post('signout', 'AuthController@signout');
             });
 
-        Route::middleware(['LittleSkin\YggdrasilStandalone\Middleware\CheckAccessToken'])
+        Route::middleware(['YggdrasilStandalone\Middleware\CheckAccessToken'])
             ->group(function () {
                 Route::post('refresh', 'AuthController@refresh');
                 Route::post('validate', 'AuthController@validate');
@@ -22,7 +22,7 @@ Route::prefix('authserver')
     });
 
 Route::prefix('sessionserver/session/minecraft')->group(function () {
-    Route::post('join', 'SessionController@joinServer')->middleware(['LittleSkin\YggdrasilStandalone\Middleware\CheckAccessToken', 'LittleSkin\YggdrasilStandalone\Middleware\CheckContentType']);
+    Route::post('join', 'SessionController@joinServer')->middleware(['YggdrasilStandalone\Middleware\CheckAccessToken', 'YggdrasilStandalone\Middleware\CheckContentType']);
     Route::get('hasJoined', 'SessionController@hasJoinedServer');
 
     Route::get('profile/{uuid}', 'ProfileController@getProfileFromUuid');
@@ -37,7 +37,7 @@ Route::get('minecraftservices/minecraft/profile/lookup/name/{username}', 'Profil
 Route::get('api/minecraft/profile/lookup/name/{username}', 'ProfileController@searchSingleProfile');
 
 Route::prefix('api/user/profile')
-    ->middleware(['api', 'LittleSkin\YggdrasilStandalone\Middleware\CheckBearerTokenYggdrasil'])
+    ->middleware(['api', 'YggdrasilStandalone\Middleware\CheckBearerTokenYggdrasil'])
     ->group(function () {
         Route::put('{uuid}/{type}', 'ProfileController@uploadTexture');
         Route::delete('{uuid}/{type}', 'ProfileController@resetTexture');

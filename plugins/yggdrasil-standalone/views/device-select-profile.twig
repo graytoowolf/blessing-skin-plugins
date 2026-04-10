@@ -1,0 +1,93 @@
+{% extends 'auth.base' %}
+
+{% block title %}{{ trans('YggdrasilStandalone::front-end.select-profile.select-profile') }}{% endblock %}
+
+{% block content %}
+{% include 'YggdrasilStandalone::shared-styles' %}
+
+<div class="device-auth-container">
+    <div class="auth-header">
+        <h3>{{ trans('YggdrasilStandalone::front-end.select-profile.select-profile') }}</h3>
+        <p>{{ trans('YggdrasilStandalone::front-end.select-profile.select-desc') }}</p>
+    </div>
+
+    {% if availableProfiles %}
+    <form method="post" action="{{ route('yggc.device.select-profile') }}">
+        {{ csrf_field() }}
+        <input type="hidden" name="device_code_id" value="{{ device_code_id }}">
+        <input type="hidden" name="selectedProfile" id="selectedProfile" value="">
+
+        <div class="profile-card">
+            <div class="profile-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>{{ trans('YggdrasilStandalone::front-end.select-profile.available-profiles') }}</span>
+            </div>
+            <div class="profile-list">
+                {% for profile in availableProfiles %}
+                <div class="profile-option" onclick="selectProfile(this, '{{ profile.id }}')">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name">{{ profile.name }}</div>
+                        <div class="profile-uuid">{{ profile.id }}</div>
+                    </div>
+                    <div class="profile-radio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button type="submit" class="btn-action btn-primary" id="submitBtn" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            {{ trans('YggdrasilStandalone::front-end.select-profile.confirm') }}
+        </button>
+    </form>
+
+    <script>
+    function selectProfile(element, profileId) {
+        document.querySelectorAll('.profile-option').forEach(el => {
+            el.classList.remove('selected');
+        });
+        element.classList.add('selected');
+        document.getElementById('selectedProfile').value = profileId;
+        document.getElementById('submitBtn').disabled = false;
+    }
+    </script>
+
+    {% else %}
+    <div class="no-profiles">
+        <div class="no-profiles-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        </div>
+        <h4>{{ trans('YggdrasilStandalone::front-end.device.no-profiles') }}</h4>
+        <p>{{ trans('YggdrasilStandalone::front-end.select-profile.no-available-profiles') }}</p>
+        <a href="{{ url('/user/player') }}" class="btn-action btn-primary" style="text-decoration: none;">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            {{ trans('general.player-manage') }}
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

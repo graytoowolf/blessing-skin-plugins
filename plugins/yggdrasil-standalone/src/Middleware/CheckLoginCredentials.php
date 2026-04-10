@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use App\Models\Player;
 use App\Models\User as BaseUser;
@@ -8,9 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Models\User;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Models\User;
 
 class CheckLoginCredentials
 {
@@ -25,9 +25,9 @@ class CheckLoginCredentials
 
         if ($validation->fails()) {
             if ($validation->errors()->has('username') || $validation->errors()->has('password')) {
-                throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.auth.empty'));
+                throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.auth.empty'));
             }
-            throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.illegal'));
+            throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.illegal'));
         }
 
         $identification = $request->input('username');
@@ -46,11 +46,11 @@ class CheckLoginCredentials
 
         try {
             if (empty($user)) {
-                throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.auth.not-match'));
+                throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.auth.not-match'));
             }
 
             if (!$user->verifyPassword($password)) {
-                throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.auth.not-match'));
+                throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.auth.not-match'));
             }
 
             if (!empty($user->locale)) {
@@ -58,11 +58,11 @@ class CheckLoginCredentials
             }
 
             if ($user->permission == User::BANNED) {
-                throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.user.banned'));
+                throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.user.banned'));
             }
 
             if (option('require_verification') && $user->verified === false) {
-                throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.user.not-verified'));
+                throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.user.not-verified'));
             }
         } catch (ForbiddenOperationException $e) {
             Log::channel('ygg')->info("User [$identification] authentication failed.", [$e->getMessage()]);

@@ -1,14 +1,14 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Models\AccessToken;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Models\AccessToken;
 
 class CheckAccessToken
 {
@@ -31,7 +31,7 @@ class CheckAccessToken
 
                     return $next($request);
                 } else {
-                    throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.invalid'));
+                    throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.token.invalid'));
                 }
             } catch (ForbiddenOperationException $e) {
                 Log::channel('ygg')->info("Access Token [$accessToken] is invalid", [$e->getMessage()]);
@@ -42,6 +42,6 @@ class CheckAccessToken
             }
         }
 
-        throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.illegal'));
+        throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.illegal'));
     }
 }

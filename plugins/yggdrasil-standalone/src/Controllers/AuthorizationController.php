@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use Defuse\Crypto\Crypto;
 use Illuminate\Http\RedirectResponse;
@@ -15,19 +15,18 @@ use Laravel\Passport\AuthCode;
 use Laravel\Passport\Client;
 use Laravel\Passport\Passport;
 use Laravel\Passport\TokenRepository;
-use LittleSkin\YggdrasilStandalone\Exceptions\OAuth\AccessDeniedException;
-use LittleSkin\YggdrasilStandalone\Exceptions\OAuth\InvalidRequestException;
-use LittleSkin\YggdrasilStandalone\Models\Profile;
-use LittleSkin\YggdrasilStandalone\Models\User;
-use LittleSkin\YggdrasilStandalone\Models\UUID;
-use LittleSkin\YggdrasilStandalone\Scope;
+use YggdrasilStandalone\Exceptions\OAuth\AccessDeniedException;
+use YggdrasilStandalone\Exceptions\OAuth\InvalidRequestException;
+use YggdrasilStandalone\Models\Profile;
+use YggdrasilStandalone\Models\User;
+use YggdrasilStandalone\Models\UUID;
+use YggdrasilStandalone\Scope;
 
 class AuthorizationController extends Controller
 {
     public function __construct(
         protected TokenRepository $tokenRepository
-    ) {
-    }
+    ) {}
 
     public function authorize(Request $request): RedirectResponse
     {
@@ -62,7 +61,7 @@ class AuthorizationController extends Controller
             $availableProfiles = Profile::getAvailableProfiles($user);
 
             if (empty($availableProfiles)) {
-                $exception = new AccessDeniedException(trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.access-denied'));
+                $exception = new AccessDeniedException(trans('YggdrasilStandalone::exceptions.yggc.access-denied'));
                 return $this->buildRedirectResponse($redirectUri, null, $request->input('state'), http_build_query($exception->toArray()));
             }
 
@@ -96,7 +95,7 @@ class AuthorizationController extends Controller
 
         $availableProfiles = Profile::getAvailableProfiles($user);
 
-        return view('LittleSkin\YggdrasilStandalone::select-profile-direct', [
+        return view('YggdrasilStandalone::select-profile-direct', [
             'name' => $client->name,
             'client_id' => $client->id,
             'redirect_uri' => $request->input('redirect_uri'),
@@ -117,7 +116,7 @@ class AuthorizationController extends Controller
         ]);
 
         if ($validation->fails()) {
-            abort(Response::HTTP_FORBIDDEN, trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.callback-request-invalid'));
+            abort(Response::HTTP_FORBIDDEN, trans('YggdrasilStandalone::exceptions.yggc.callback-request-invalid'));
         }
 
         try {
@@ -125,19 +124,19 @@ class AuthorizationController extends Controller
             $client = Client::where('id', $request->input('client_id'))->first();
 
             if (!$client) {
-                throw new InvalidRequestException(trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.authorization-code-invalid'));
+                throw new InvalidRequestException(trans('YggdrasilStandalone::exceptions.yggc.authorization-code-invalid'));
             }
 
             $redirectUri = $request->input('redirect_uri');
             if (!$this->validateRedirectUri($client, $redirectUri)) {
-                throw new InvalidRequestException(trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.authorization-code-invalid'));
+                throw new InvalidRequestException(trans('YggdrasilStandalone::exceptions.yggc.authorization-code-invalid'));
             }
 
             $selectedProfile = $request->input('selectedProfile');
             $uuid = UUID::where('uuid', $selectedProfile)->first();
 
             if (empty($uuid) || $uuid->player->uid != $user->uid) {
-                throw new InvalidRequestException(trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.authorization-code-invalid'));
+                throw new InvalidRequestException(trans('YggdrasilStandalone::exceptions.yggc.authorization-code-invalid'));
             }
 
             $scopes = explode(' ', $request->input('scope'));
@@ -168,10 +167,10 @@ class AuthorizationController extends Controller
         ]);
 
         if ($validation->fails()) {
-            abort(Response::HTTP_FORBIDDEN, trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.callback-request-invalid'));
+            abort(Response::HTTP_FORBIDDEN, trans('YggdrasilStandalone::exceptions.yggc.callback-request-invalid'));
         }
 
-        $exception = new AccessDeniedException(trans('LittleSkin\\YggdrasilStandalone::exceptions.yggc.access-denied'));
+        $exception = new AccessDeniedException(trans('YggdrasilStandalone::exceptions.yggc.access-denied'));
 
         return $this->buildRedirectResponse(
             $request->input('redirect_uri'),

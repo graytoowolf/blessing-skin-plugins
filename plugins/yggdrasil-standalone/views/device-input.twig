@@ -1,0 +1,56 @@
+{% extends 'auth.base' %}
+
+{% block title %}{{ trans('YggdrasilStandalone::front-end.device.verify-title') }}{% endblock %}
+
+{% block content %}
+{% include 'YggdrasilStandalone::shared-styles' %}
+
+<div class="device-auth-container">
+    <div class="auth-header">
+        <h3>{{ trans('YggdrasilStandalone::front-end.device.verify-title') }}</h3>
+        <p>{{ trans('YggdrasilStandalone::front-end.device.enter-code') }}</p>
+    </div>
+
+    {% if error %}
+    <div class="error-message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="get" action="{{ route('yggc.device') }}">
+        <div class="code-input-card">
+            <label class="input-label">{{ trans('YggdrasilStandalone::front-end.device.code-label') }}</label>
+            <input type="text"
+                   name="user_code"
+                   class="code-input"
+                   placeholder="XXXX-XXXX"
+                   maxlength="9"
+                   required
+                   autocomplete="off"
+                   autofocus
+                   value="{{ user_code|default('') }}">
+
+            <button type="submit" class="btn-action btn-purple">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                {{ trans('YggdrasilStandalone::front-end.device.continue') }}
+            </button>
+        </div>
+    </form>
+
+    <div class="help-text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        {{ trans('YggdrasilStandalone::front-end.device.code-hint') }}
+    </div>
+</div>
+{% endblock %}

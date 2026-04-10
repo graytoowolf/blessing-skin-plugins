@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -9,12 +9,12 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Models\AccessToken;
-use LittleSkin\YggdrasilStandalone\Models\Profile;
-use LittleSkin\YggdrasilStandalone\Models\User;
-use LittleSkin\YggdrasilStandalone\Models\UUID;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Models\AccessToken;
+use YggdrasilStandalone\Models\Profile;
+use YggdrasilStandalone\Models\User;
+use YggdrasilStandalone\Models\UUID;
 use Ramsey\Uuid\Uuid as RamseyUuid;
 
 class AuthController extends Controller
@@ -32,7 +32,7 @@ class AuthController extends Controller
 
         if (empty($availableProfiles)) {
             Log::channel('ygg')->info("User [$uid] has no available profiles");
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.user.no-available-profiles'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.user.no-available-profiles'));
         }
 
         $resp = [
@@ -88,7 +88,7 @@ class AuthController extends Controller
         ]);
 
         if ($validation->fails()) {
-            throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.illegal'));
+            throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.illegal'));
         }
 
         $clientToken = $request->input('clientToken', RamseyUuid::uuid4()->getHex()->toString());

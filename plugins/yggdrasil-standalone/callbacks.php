@@ -1,6 +1,6 @@
 <?php
 
-require __DIR__.'/src/Utils/helpers.php';
+require __DIR__ . '/src/Utils/helpers.php';
 
 use App\Events\PluginWasDisabled;
 use App\Events\PluginWasEnabled;
@@ -8,18 +8,18 @@ use App\Models\Scope;
 use App\Services\Facades\Option;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use LittleSkin\YggdrasilStandalone\Scope as OpenIDScope;
+use YggdrasilStandalone\Scope as OpenIDScope;
 
 return [
     PluginWasEnabled::class => function () {
         $scopes = [
-            'openid' => 'LittleSkin\\YggdrasilStandalone::scopes.openid',
-            'profile' => 'LittleSkin\\YggdrasilStandalone::scopes.profile',
-            'email' => 'LittleSkin\\YggdrasilStandalone::scopes.email',
-            'offline_access' => 'LittleSkin\\YggdrasilStandalone::scopes.offline-access',
-            'Yggdrasil.PlayerProfiles.Read' => 'LittleSkin\\YggdrasilStandalone::scopes.player-profiles.read',
-            'Yggdrasil.PlayerProfiles.Select' => 'LittleSkin\\YggdrasilStandalone::scopes.player-profiles.select',
-            'Yggdrasil.Server.Join' => 'LittleSkin\\YggdrasilStandalone::scopes.server.join',
+            'openid' => 'YggdrasilStandalone::scopes.openid',
+            'profile' => 'YggdrasilStandalone::scopes.profile',
+            'email' => 'YggdrasilStandalone::scopes.email',
+            'offline_access' => 'YggdrasilStandalone::scopes.offline-access',
+            'Yggdrasil.PlayerProfiles.Read' => 'YggdrasilStandalone::scopes.player-profiles.read',
+            'Yggdrasil.PlayerProfiles.Select' => 'YggdrasilStandalone::scopes.player-profiles.select',
+            'Yggdrasil.Server.Join' => 'YggdrasilStandalone::scopes.server.join',
         ];
 
         foreach ($scopes as $name => $description) {
@@ -58,6 +58,25 @@ return [
                 $table->foreign('code_id')->references('id')->on('oauth_auth_codes')->cascadeOnDelete();
                 $table->string('uuid');
                 $table->timestamp('created_at')->useCurrent();
+            });
+        }
+
+        if (!Schema::hasTable('oauth_device_codes')) {
+            Schema::create('oauth_device_codes', function (Blueprint $table) {
+                $table->string('id', 36)->primary();
+                $table->string('user_code', 16)->unique();
+                $table->string('device_code', 64)->unique();
+                $table->unsignedBigInteger('client_id');
+                $table->text('scopes')->nullable();
+                $table->unsignedInteger('user_id')->nullable();
+                $table->string('selected_profile', 36)->nullable();
+                $table->boolean('revoked')->default(false);
+                $table->dateTime('expires_at');
+                $table->timestamps();
+
+                $table->index('client_id');
+                $table->index('user_id');
+                $table->index('expires_at');
             });
         }
 

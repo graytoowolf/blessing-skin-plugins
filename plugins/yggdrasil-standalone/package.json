@@ -2,9 +2,9 @@
     "name": "yggdrasil-standalone",
     "version": "1.0.0",
     "title": "Yggdrasil Standalone",
-    "description": "LittleSkin\\YggdrasilStandalone::config.plugin-description",
+    "description": "YggdrasilStandalone::config.plugin-description",
     "author": "Standalone",
-    "namespace": "LittleSkin\\YggdrasilStandalone",
+    "namespace": "YggdrasilStandalone",
     "require": {
         "blessing-skin-server": "^6",
         "php": "^8.1"

@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Exceptions;
+namespace YggdrasilStandalone\Exceptions;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;

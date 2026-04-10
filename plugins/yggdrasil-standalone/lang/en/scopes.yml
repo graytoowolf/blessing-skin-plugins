@@ -1,10 +1,17 @@
 openid: Read user identifier
 profile: Read user profile
+email: Read email address
 offline-access: Keep granted access
+offline_access: Keep granted access
 
 player-profiles:
   read: Read all player profiles
   select: Read selected player profile
 
+Yggdrasil-PlayerProfiles-Read: Read all player profiles
+Yggdrasil-PlayerProfiles-Select: Read selected player profile
+
 server:
   join: Join multiplayer with selected profile in Minecraft
+
+Yggdrasil-Server-Join: Join multiplayer with selected profile in Minecraft

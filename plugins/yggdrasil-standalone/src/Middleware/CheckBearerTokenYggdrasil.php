@@ -1,13 +1,13 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\UnauthorizedException;
-use LittleSkin\YggdrasilStandalone\Models\AccessToken;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\UnauthorizedException;
+use YggdrasilStandalone\Models\AccessToken;
 
 class CheckBearerTokenYggdrasil
 {
@@ -27,6 +27,6 @@ class CheckBearerTokenYggdrasil
             }
         }
 
-        throw new UnauthorizedException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.bearer'));
+        throw new UnauthorizedException(trans('YggdrasilStandalone::exceptions.token.bearer'));
     }
 }

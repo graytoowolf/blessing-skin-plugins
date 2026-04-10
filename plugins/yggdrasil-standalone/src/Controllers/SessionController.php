@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use App\Models\Player;
 use Blessing\Filter;
@@ -11,12 +11,12 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Models\AccessToken;
-use LittleSkin\YggdrasilStandalone\Models\Profile;
-use LittleSkin\YggdrasilStandalone\Models\User;
-use LittleSkin\YggdrasilStandalone\Models\UUID;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Models\AccessToken;
+use YggdrasilStandalone\Models\Profile;
+use YggdrasilStandalone\Models\User;
+use YggdrasilStandalone\Models\UUID;
 use Vectorface\Whip\Whip;
 
 class SessionController extends Controller
@@ -29,7 +29,7 @@ class SessionController extends Controller
         ]);
 
         if ($validation->fails()) {
-            throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.illegal'));
+            throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.illegal'));
         }
 
         /** @var User */
@@ -49,7 +49,7 @@ class SessionController extends Controller
 
         if ($token->selectedProfile !== $selectedProfile) {
             Log::channel('ygg')->info("Player [$selectedProfile] does not match the selected profile in Access Token [{$token->selectedProfile}]");
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.player.not-match'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.player.not-match'));
         }
 
         $result = UUID::where('uuid', $selectedProfile)->first();
@@ -58,7 +58,7 @@ class SessionController extends Controller
 
         if ($token->owner->uid != $result->player->uid) {
             Log::channel('ygg')->info("Player [$selectedProfile] does not belong to user [{$token->owner->uid}]");
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.player.owner'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.player.owner'));
         }
 
         Log::channel('ygg')->info("Player [$selectedProfile]'s name is [$player->name], belongs to user [$player->uid]");

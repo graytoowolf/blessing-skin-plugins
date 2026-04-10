@@ -1,10 +1,10 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Middleware;
+namespace YggdrasilStandalone\Middleware;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
 
 class Throttle
 {
@@ -15,7 +15,7 @@ class Throttle
         $retryAfter = option('ygg_rate_limit') - ($currentTimeInMillisecond - Cache::get($id));
 
         if ($retryAfter > 0) {
-            throw new ForbiddenOperationException(trans('LittleSkin\YggdrasilStandalone::middleware.throttle', ['s' => ceil($retryAfter / 1000)]));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::middleware.throttle', ['s' => ceil($retryAfter / 1000)]));
         }
 
         Cache::put($id, $currentTimeInMillisecond, 3600);

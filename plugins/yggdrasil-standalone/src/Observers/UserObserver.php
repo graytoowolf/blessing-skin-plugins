@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Observers;
+namespace YggdrasilStandalone\Observers;
 
 use App\Models\User;
 use App\Services\Facades\Option;

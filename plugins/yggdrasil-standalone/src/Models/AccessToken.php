@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Models;
+namespace YggdrasilStandalone\Models;
 
 use App\Models\User as BaseUser;
 use App\Services\Facades\Option;
@@ -10,9 +10,9 @@ use Laravel\Passport\Token;
 use Laravel\Passport\TokenRepository;
 use Lcobucci\Clock\SystemClock;
 use Lcobucci\JWT;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Scope;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Scope;
 
 class AccessToken
 {
@@ -57,20 +57,20 @@ class AccessToken
                 new JWT\Validation\Constraint\SignedWith($this->jwtConfig->signer(), $this->jwtConfig->verificationKey())
             );
         } catch (JWT\Exception) {
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.invalid'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.token.invalid'));
         }
 
         if (!$this->passportToken = $this->tokenRepository->find($this->jwtDecoded->claims()->get('jti'))) {
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.invalid'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.token.invalid'));
         }
 
         if ($this->passportToken->client_id != $this->jwtDecoded->claims()->get('aud')[0] || $this->passportToken->user_id != $this->jwtDecoded->claims()->get('sub')) {
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.invalid'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.token.invalid'));
         }
 
         $this->owner = User::where('uid', $this->passportToken->user_id)->first();
         if (empty($this->owner) || $this->owner->permission == User::BANNED) {
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.invalid'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.token.invalid'));
         }
 
         $this->owner->withAccessToken($this->passportToken);
@@ -171,21 +171,21 @@ class AccessToken
     public function refresh(?string $uuid = null): AccessToken
     {
         if (!$this->isRefreshable()) {
-            throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.invalid'));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.token.invalid'));
         }
 
         if (empty($uuid) && empty($this->selectedProfile)) {
-            throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.token.no-selected-profile'));
+            throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.token.no-selected-profile'));
         }
 
         if (!empty($uuid)) {
             if (!empty($this->selectedProfile) && $this->selectedProfile !== $uuid) {
-                throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::exceptions.player.not-match'));
+                throw new IllegalArgumentException(trans('YggdrasilStandalone::exceptions.player.not-match'));
             }
 
             $profile = Profile::createFromUuid($uuid);
             if (empty($profile) || $profile->uuid !== $uuid || $profile->player->uid !== $this->owner->uid) {
-                throw new ForbiddenOperationException(trans('LittleSkin\\YggdrasilStandalone::exceptions.player.not-exist'));
+                throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.player.not-exist'));
             }
         }
 

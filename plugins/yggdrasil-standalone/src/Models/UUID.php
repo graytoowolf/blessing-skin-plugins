@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Models;
+namespace YggdrasilStandalone\Models;
 
 use App\Models\Player;
 use Illuminate\Database\Eloquent\Model;

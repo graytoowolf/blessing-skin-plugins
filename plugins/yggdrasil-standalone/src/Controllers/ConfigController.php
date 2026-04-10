@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use App\Services\Facades\Option;
 use App\Services\Hook;
@@ -12,8 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Laravel\Passport\ClientRepository;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Services\OidcService;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Services\OidcService;
 
 class ConfigController extends Controller
 {
@@ -28,67 +28,67 @@ class ConfigController extends Controller
 
     public function render(): View
     {
-        $commonForm = Option::form('common', trans('LittleSkin\\YggdrasilStandalone::config.common.title'), function (OptionForm $form) {
-            $form->select('ygg_uuid_algorithm', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_uuid_algorithm.title'))
-                ->option('v3', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_uuid_algorithm.v3'))
-                ->option('v4', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_uuid_algorithm.v4'))
-                ->hint(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_uuid_algorithm.hint'));
-            $form->text('ygg_token_expire_1', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_token_expire_1.title'));
-            $form->text('ygg_token_expire_2', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_token_expire_2.title'))
-                ->description(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_token_expire_2.description'));
-            $form->text('ygg_tokens_limit', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_tokens_limit.title'))
-                ->description(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_tokens_limit.description'));
-            $form->text('ygg_rate_limit', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_rate_limit.title'))
-                ->hint(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_rate_limit.hint'));
-            $form->text('ygg_skin_domain', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_skin_domain.title'))
-                ->description(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_skin_domain.description'));
-            $form->text('ygg_search_profile_max', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_search_profile_max.title'))
-                ->hint(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_search_profile_max.hint'));
-            $form->checkbox('ygg_show_config_section', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_show_config_section.title'))
-                ->label(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_show_config_section.label'));
-            $form->checkbox('ygg_enable_ali', trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_enable_ali.title'))
-                ->label(trans('LittleSkin\\YggdrasilStandalone::config.common.ygg_enable_ali.label'));
+        $commonForm = Option::form('common', trans('YggdrasilStandalone::config.common.title'), function (OptionForm $form) {
+            $form->select('ygg_uuid_algorithm', trans('YggdrasilStandalone::config.common.ygg_uuid_algorithm.title'))
+                ->option('v3', trans('YggdrasilStandalone::config.common.ygg_uuid_algorithm.v3'))
+                ->option('v4', trans('YggdrasilStandalone::config.common.ygg_uuid_algorithm.v4'))
+                ->hint(trans('YggdrasilStandalone::config.common.ygg_uuid_algorithm.hint'));
+            $form->text('ygg_token_expire_1', trans('YggdrasilStandalone::config.common.ygg_token_expire_1.title'));
+            $form->text('ygg_token_expire_2', trans('YggdrasilStandalone::config.common.ygg_token_expire_2.title'))
+                ->description(trans('YggdrasilStandalone::config.common.ygg_token_expire_2.description'));
+            $form->text('ygg_tokens_limit', trans('YggdrasilStandalone::config.common.ygg_tokens_limit.title'))
+                ->description(trans('YggdrasilStandalone::config.common.ygg_tokens_limit.description'));
+            $form->text('ygg_rate_limit', trans('YggdrasilStandalone::config.common.ygg_rate_limit.title'))
+                ->hint(trans('YggdrasilStandalone::config.common.ygg_rate_limit.hint'));
+            $form->text('ygg_skin_domain', trans('YggdrasilStandalone::config.common.ygg_skin_domain.title'))
+                ->description(trans('YggdrasilStandalone::config.common.ygg_skin_domain.description'));
+            $form->text('ygg_search_profile_max', trans('YggdrasilStandalone::config.common.ygg_search_profile_max.title'))
+                ->hint(trans('YggdrasilStandalone::config.common.ygg_search_profile_max.hint'));
+            $form->checkbox('ygg_show_config_section', trans('YggdrasilStandalone::config.common.ygg_show_config_section.title'))
+                ->label(trans('YggdrasilStandalone::config.common.ygg_show_config_section.label'));
+            $form->checkbox('ygg_enable_ali', trans('YggdrasilStandalone::config.common.ygg_enable_ali.title'))
+                ->label(trans('YggdrasilStandalone::config.common.ygg_enable_ali.label'));
         })->handle();
 
-        $keypairForm = Option::form('keypair', trans('LittleSkin\\YggdrasilStandalone::config.keypair.title'), function (OptionForm $form) {
-            $form->textarea('ygg_private_key', trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.title'))
+        $keypairForm = Option::form('keypair', trans('YggdrasilStandalone::config.keypair.title'), function (OptionForm $form) {
+            $form->textarea('ygg_private_key', trans('YggdrasilStandalone::config.keypair.ygg_private_key.title'))
                 ->rows(10)
-                ->hint(trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.hint'));
+                ->hint(trans('YggdrasilStandalone::config.keypair.ygg_private_key.hint'));
         })->renderWithOutSubmitButton()->addButton([
             'style' => 'success',
             'name' => 'generate-key',
-            'text' => trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.generate'),
+            'text' => trans('YggdrasilStandalone::config.keypair.ygg_private_key.generate'),
         ])->addButton([
             'style' => 'primary',
             'type' => 'submit',
             'name' => 'submit-key',
-            'text' => trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.submit'),
-        ])->addMessage(trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.message'))->handle();
+            'text' => trans('YggdrasilStandalone::config.keypair.ygg_private_key.submit'),
+        ])->addMessage(trans('YggdrasilStandalone::config.keypair.ygg_private_key.message'))->handle();
 
         if (openssl_pkey_get_private(option('ygg_private_key'))) {
-            $keypairForm->addMessage(trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.valid'), 'success');
+            $keypairForm->addMessage(trans('YggdrasilStandalone::config.keypair.ygg_private_key.valid'), 'success');
         } else {
-            $keypairForm->addMessage(trans('LittleSkin\\YggdrasilStandalone::config.keypair.ygg_private_key.invalid'), 'danger');
+            $keypairForm->addMessage(trans('YggdrasilStandalone::config.keypair.ygg_private_key.invalid'), 'danger');
         }
 
         $oidcForm = Option::form('oidc', 'OpenID Connect (内嵌)', function (OptionForm $form) {
-            $form->checkbox('ygg_disable_authserver', trans('LittleSkin\\YggdrasilStandalone::config.oidc.disable_authserver.title'))
-                ->hint(trans('LittleSkin\\YggdrasilStandalone::config.oidc.disable_authserver.hint'))
-                ->label(trans('LittleSkin\\YggdrasilStandalone::config.oidc.disable_authserver.label'))
-                ->description(trans('LittleSkin\\YggdrasilStandalone::config.oidc.disable_authserver.description'));
+            $form->checkbox('ygg_disable_authserver', trans('YggdrasilStandalone::config.oidc.disable_authserver.title'))
+                ->hint(trans('YggdrasilStandalone::config.oidc.disable_authserver.hint'))
+                ->label(trans('YggdrasilStandalone::config.oidc.disable_authserver.label'))
+                ->description(trans('YggdrasilStandalone::config.oidc.disable_authserver.description'));
         })->handle();
 
         $client = $this->clientRepository->find(env('PASSPORT_PERSONAL_ACCESS_CLIENT_ID'));
 
         if (!option('ygg_disable_authserver') && empty($client)) {
-            $oidcForm->addMessage(trans('LittleSkin\\YggdrasilStandalone::config.oidc.empty-client-id'), 'danger');
+            $oidcForm->addMessage(trans('YggdrasilStandalone::config.oidc.empty-client-id'), 'danger');
         } elseif (!$client?->firstParty()) {
-            $oidcForm->addMessage(trans('LittleSkin\\YggdrasilStandalone::config.oidc.invalid-client-id'), 'danger');
+            $oidcForm->addMessage(trans('YggdrasilStandalone::config.oidc.invalid-client-id'), 'danger');
         }
 
         Hook::addScriptFileToPage(plugin('yggdrasil-standalone')->assets('config.js'));
 
-        return view('LittleSkin\\YggdrasilStandalone::config', [
+        return view('YggdrasilStandalone::config', [
             'forms' => ['common' => $commonForm, 'keypair' => $keypairForm, 'oidc' => $oidcForm],
         ]);
     }
@@ -137,9 +137,9 @@ class ConfigController extends Controller
     public function logPage(): View
     {
         $logs = DB::table('ygg_log')->orderByDesc('time')->paginate(10);
-        $actions = trans('LittleSkin\\YggdrasilStandalone::log.actions');
+        $actions = trans('YggdrasilStandalone::log.actions');
 
-        return view('LittleSkin\\YggdrasilStandalone::log', ['logs' => $logs, 'actions' => $actions]);
+        return view('YggdrasilStandalone::log', ['logs' => $logs, 'actions' => $actions]);
     }
 
     public function generate(): JsonResponse
@@ -150,7 +150,7 @@ class ConfigController extends Controller
                 'key' => ygg_generate_rsa_keys()['private'],
             ]);
         } catch (\Exception $e) {
-            return json('Error: '.$e->getMessage(), 1);
+            return json('Error: ' . $e->getMessage(), 1);
         }
     }
 
@@ -177,13 +177,13 @@ class ConfigController extends Controller
         $privateKey = openssl_pkey_get_private(option('ygg_private_key'));
 
         if (!$privateKey) {
-            throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::config.rsa.invalid'));
+            throw new IllegalArgumentException(trans('YggdrasilStandalone::config.rsa.invalid'));
         }
 
         $keyData = openssl_pkey_get_details($privateKey);
 
         if ($keyData['bits'] < 4096) {
-            throw new IllegalArgumentException(trans('LittleSkin\\YggdrasilStandalone::config.rsa.length'));
+            throw new IllegalArgumentException(trans('YggdrasilStandalone::config.rsa.length'));
         }
 
         return $keyData['key'];

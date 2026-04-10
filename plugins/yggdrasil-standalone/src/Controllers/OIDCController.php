@@ -1,11 +1,11 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use Illuminate\Routing\Controller;
-use LittleSkin\YggdrasilStandalone\Models\Profile;
-use LittleSkin\YggdrasilStandalone\Models\User;
-use LittleSkin\YggdrasilStandalone\Scope;
+use YggdrasilStandalone\Models\Profile;
+use YggdrasilStandalone\Models\User;
+use YggdrasilStandalone\Scope;
 
 class OIDCController extends Controller
 {

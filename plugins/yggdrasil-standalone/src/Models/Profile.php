@@ -1,12 +1,12 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Models;
+namespace YggdrasilStandalone\Models;
 
 use App\Models\Player;
 use App\Models\Texture;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
 
 class Profile
 {
@@ -42,7 +42,7 @@ class Profile
             $key = openssl_pkey_get_private(option('ygg_private_key'));
 
             if (!$key) {
-                throw new IllegalArgumentException(trans('LittleSkin\YggdrasilStandalone::config.rsa.invalid'));
+                throw new IllegalArgumentException(trans('YggdrasilStandalone::config.rsa.invalid'));
             }
 
             $textures['signatureRequired'] = true;

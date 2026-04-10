@@ -1,6 +1,6 @@
 <?php
 
-namespace LittleSkin\YggdrasilStandalone\Controllers;
+namespace YggdrasilStandalone\Controllers;
 
 use App\Models\Player;
 use App\Models\Texture;
@@ -19,12 +19,12 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
-use LittleSkin\YggdrasilStandalone\Exceptions\Yggdrasil\NotFoundException;
-use LittleSkin\YggdrasilStandalone\Models\Profile;
-use LittleSkin\YggdrasilStandalone\Services\OidcService;
-use LittleSkin\YggdrasilStandalone\Utils\Http;
+use YggdrasilStandalone\Exceptions\Yggdrasil\ForbiddenOperationException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\IllegalArgumentException;
+use YggdrasilStandalone\Exceptions\Yggdrasil\NotFoundException;
+use YggdrasilStandalone\Models\Profile;
+use YggdrasilStandalone\Services\OidcService;
+use YggdrasilStandalone\Utils\Http;
 
 class ProfileController extends Controller
 {
@@ -70,7 +70,7 @@ class ProfileController extends Controller
         Log::channel('ygg')->info('Search profiles by player names as listed', array_values($names));
 
         if (count($names) > option('ygg_search_profile_max')) {
-            throw new ForbiddenOperationException(trans('LittleSkin\YggdrasilStandalone::exceptions.player.query-max', ['count' => option('ygg_search_profile_max')]));
+            throw new ForbiddenOperationException(trans('YggdrasilStandalone::exceptions.player.query-max', ['count' => option('ygg_search_profile_max')]));
         }
 
         $profiles = [];
@@ -112,7 +112,7 @@ class ProfileController extends Controller
 
         $profile = Profile::createFromUuid($uuid);
         if (empty($profile)) {
-            throw new NotFoundException(trans('LittleSkin\YggdrasilStandalone::exceptions.player.not-exist'));
+            throw new NotFoundException(trans('YggdrasilStandalone::exceptions.player.not-exist'));
         }
 
         $file = new UploadedFile($data['file']['tmp_name'], true);
@@ -233,7 +233,7 @@ class ProfileController extends Controller
     {
         $profile = Profile::createFromUuid($uuid);
         if (empty($profile)) {
-            throw new NotFoundException(trans('LittleSkin\YggdrasilStandalone::exceptions.player.not-exist'));
+            throw new NotFoundException(trans('YggdrasilStandalone::exceptions.player.not-exist'));
         }
 
         $player = $profile->player;
