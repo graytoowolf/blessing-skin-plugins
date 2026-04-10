@@ -10,9 +10,10 @@
           <tr>
             <th>#</th>
             <th>{{ trans('LittleSkin\\YggdrasilStandalone::log.header.action') }}</th>
-            <th>UID</th>
-            <th>PID</th>
+            <th>{{ trans('LittleSkin\\YggdrasilStandalone::log.header.email') }}</th>
+            <th>{{ trans('LittleSkin\\YggdrasilStandalone::log.header.name') }}</th>
             <th>{{ trans('LittleSkin\\YggdrasilStandalone::log.header.params') }}</th>
+            <th>{{ trans('LittleSkin\\YggdrasilStandalone::log.header.user-agent') }}</th>
             <th>IP</th>
             <th>{{ trans('LittleSkin\\YggdrasilStandalone::log.header.time') }}</th>
           </tr>
@@ -22,8 +23,8 @@
             <tr>
               <td>{{ log.id }}</td>
               <td>{{ actions[log.action] }}</td>
-              <td>{{ log.user_id }}</td>
-              <td>{{ log.player_id }}</td>
+              <td>{{ log.email }}</td>
+              <td>{{ log.name }}</td>
               <td>
                 <a
                   href="#"
@@ -32,12 +33,13 @@
                   {{ trans('LittleSkin\\YggdrasilStandalone::log.show-details') }}
                 </a>
               </td>
+              <td>{{ log.user_agent }}</td>
               <td>{{ log.ip }}</td>
               <td>{{ log.time }}</td>
             </tr>
           {% else %}
             <tr>
-              <td colspan="7">{{ trans('LittleSkin\\YggdrasilStandalone::log.no-records') }}</td>
+              <td colspan="8">{{ trans('LittleSkin\\YggdrasilStandalone::log.no-records') }}</td>
             </tr>
           {% endfor %}
         </tbody>

@@ -2,51 +2,123 @@
 
 namespace LittleSkin\YggdrasilStandalone\Console;
 
+use App\Models\Player;
 use Illuminate\Console\Command;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class FixUUIDTable extends Command
 {
     protected $signature = 'yggc:fix-uuid-table';
-    protected $description = 'Fix UUID table data integrity.';
+    protected $description = 'Delete duplicate/redundant UUID, add pid row and unique constraint to name & uuid column';
 
     public function handle(): void
     {
-        $this->info('Checking UUID table...');
+        Cache::lock($this->signature)->get(function () {
+            if (!Schema::hasTable('uuid')) {
+                $this->info('UUID table does not exist. Nothing to do.');
 
-        $orphans = \DB::table('uuid')
-            ->leftJoin('players', 'uuid.pid', '=', 'players.pid')
-            ->whereNull('players.pid')
-            ->count();
+                return;
+            }
 
-        if ($orphans > 0) {
-            $this->warn("Found {$orphans} orphaned UUID records (no matching player). Removing...");
-            \DB::table('uuid')
-                ->leftJoin('players', 'uuid.pid', '=', 'players.pid')
-                ->whereNull('players.pid')
-                ->delete();
-            $this->info('Orphaned records removed.');
-        }
+            $this->warn('This command will DELETE all duplicate/redundant UUID records in your uuid table then add pid row and unique constraint to name & uuid column.');
+            $this->warn('IT\'S IRREVERSIBLE! MAKE SURE YOU HAVE YOUR UUID TABLE BACKED UP BEFORE CONTINUE!');
+            if (!$this->confirm('You\'ve been warned. Continue?')) {
+                $this->info('Cancelled.');
 
-        $duplicates = \DB::table('uuid')
-            ->select('name', \DB::raw('COUNT(*) as cnt'))
-            ->groupBy('name')
-            ->having('cnt', '>', 1)
-            ->count();
+                return;
+            }
 
-        if ($duplicates > 0) {
-            $this->warn("Found {$duplicates} duplicate name entries. Keeping latest...");
-            $duplicateNames = \DB::table('uuid')
-                ->select('name', \DB::raw('MAX(id) as keep_id'))
+            $this->info('Deleting duplicate names...');
+            $duplicateNames = DB::table('uuid')
+                ->select('name')
                 ->groupBy('name')
                 ->havingRaw('COUNT(*) > 1')
-                ->pluck('keep_id', 'name');
+                ->pluck('name')
+                ->toArray();
+            $this->withProgressBar($duplicateNames, function ($name) {
+                $uuids = DB::table('uuid')->where('name', $name)->orderBy('id')->get();
+                $uuids->shift();
+                foreach ($uuids as $uuid) {
+                    DB::table('uuid')->where('id', $uuid->id)->delete();
+                }
+            });
+            $this->newLine(2);
 
-            foreach (\DB::table('uuid')->whereNotIn('id', $duplicateNames->values())->whereIn('name', $duplicateNames->keys())->get() as $row) {
-                \DB::table('uuid')->where('id', $row->id)->delete();
+            $this->info('Deleting duplicate UUIDs...');
+            $duplicateUUIDs = DB::table('uuid')
+                ->select('uuid')
+                ->groupBy('uuid')
+                ->havingRaw('COUNT(*) > 1')
+                ->pluck('uuid')
+                ->toArray();
+            $this->withProgressBar($duplicateUUIDs, function ($uuid) {
+                $uuids = DB::table('uuid')->where('uuid', $uuid)->orderBy('id')->get();
+                $uuids->shift();
+                foreach ($uuids as $uuid) {
+                    DB::table('uuid')->where('id', $uuid->id)->delete();
+                }
+            });
+            $this->newLine(2);
+
+            $this->info('Adding columns...');
+            Schema::table('uuid', function (Blueprint $table) {
+                if (!Schema::hasColumn('uuid', 'pid')) {
+                    $table->unsignedInteger('pid')->after('id')->unique()->nullable();
+                    $table->foreign('pid')->references('pid')->on('players')->cascadeOnDelete();
+                } else {
+                    $this->info('pid column already exists. Skipping...');
+                }
+                if (!Schema::hasColumn('uuid', 'created_at')) {
+                    $table->timestamp('created_at')->after('uuid')->nullable();
+                } else {
+                    $this->info('created_at column already exists. Skipping...');
+                }
+                if (!Schema::hasColumn('uuid', 'updated_at')) {
+                    $table->timestamp('updated_at')->after('created_at')->nullable();
+                } else {
+                    $this->info('updated_at column already exists. Skipping...');
+                }
+            });
+            if (Schema::hasTable('ygg_log')) {
+                Schema::table('ygg_log', function (Blueprint $table) {
+                    $table->string('parameters', 2048)->default('')->change();
+                });
             }
-            $this->info('Duplicate entries resolved.');
-        }
+            $this->newLine(2);
 
-        $this->info('UUID table check complete.');
+            if (Schema::hasColumn('uuid', 'pid')) {
+                $this->info('Setting up pid column & Deleting redundant names...');
+                $uuids = DB::table('uuid')->whereNull('pid')->get();
+                $this->withProgressBar($uuids, function ($uuid) {
+                    $player = Player::where('name', $uuid->name)->first();
+                    if ($player) {
+                        DB::table('uuid')->where('id', $uuid->id)->update(['pid' => $player->pid]);
+                    } else {
+                        DB::table('uuid')->where('id', $uuid->id)->delete();
+                    }
+                });
+                $this->newLine(2);
+            }
+
+            $this->info('Adding unique constraint to name & uuid column...');
+            $this->line('This step may throw an exception if you are running this command for the second time.');
+            $this->line('If you are sure that the uuid table is clean and constraint has been applied before, you can ignore this exception. No more actions needed.');
+            $this->line('If you are not sure, please check the uuid table and make sure there are no duplicate names or uuids, then add unique constraint to name and uuid column manually.');
+            try {
+                Schema::table('uuid', function (Blueprint $table) {
+                    $table->unique('name')->change();
+                    $table->unique('uuid')->change();
+                });
+            } catch (\Exception $e) {
+                $this->warn('Unique constraint may already exist: '.$e->getMessage());
+            }
+            $this->newLine();
+
+            $this->info('Done.');
+            $this->newLine();
+        });
     }
 }

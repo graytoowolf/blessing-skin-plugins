@@ -1,7 +1,10 @@
 title: Yggdrasil API Access Log
 header:
   action: Action
+  email: Email
+  name: Player Name
   params: Parameters
+  user-agent: User Agent
   time: Time
 actions:
   authenticate: Authenticate

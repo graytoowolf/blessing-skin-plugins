@@ -15,11 +15,11 @@ class DiscoveryController extends Controller
 
     public function discovery(): JsonResponse
     {
-        return json($this->oidcService->getDiscoveryDocument());
+        return response()->json($this->oidcService->getDiscoveryDocument(), 200);
     }
 
     public function jwks(): JsonResponse
     {
-        return json($this->oidcService->getJwks());
+        return response()->json($this->oidcService->getJwks(), 200);
     }
 }

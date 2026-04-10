@@ -33,10 +33,17 @@ class AccessToken
         $this->tokenRepository = app(TokenRepository::class);
         $this->refreshTokenRepository = app(RefreshTokenRepository::class);
 
+        $privateKeyPath = storage_path('oauth-private.key');
+        $publicKeyPath = storage_path('oauth-public.key');
+
+        if (!file_exists($privateKeyPath) || !file_exists($publicKeyPath)) {
+            throw new ForbiddenOperationException('OAuth keys not found. Please run: php artisan passport:keys');
+        }
+
         $this->jwtConfig = JWT\Configuration::forAsymmetricSigner(
             new JWT\Signer\Rsa\Sha256(),
-            JWT\Signer\Key\InMemory::file(storage_path('oauth-private.key')),
-            JWT\Signer\Key\InMemory::file(storage_path('oauth-public.key'))
+            JWT\Signer\Key\InMemory::file($privateKeyPath),
+            JWT\Signer\Key\InMemory::file($publicKeyPath)
         );
 
         $this->builder = $this->jwtConfig->builder();

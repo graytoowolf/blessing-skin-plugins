@@ -9,7 +9,6 @@ use Illuminate\Console\Events\ArtisanStarting;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Laravel\Passport\Client;
 use Laravel\Passport\Passport;
 use LittleSkin\YggdrasilStandalone\Console\CreatePersonalAccessClient;
 use LittleSkin\YggdrasilStandalone\Console\FixUUIDTable;
@@ -41,7 +40,7 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
         ygg_log_http_request_and_response();
     }
 
-    $filter->add('can_add_player', function (bool $can, string $name) {
+    $filter->add('can_add_player', function ($can, string $name) {
         if (option('ygg_uuid_algorithm') === 'v3') {
             $uuid = UUID::generateUuidV3($name);
             if (UUID::where('uuid', $uuid)->orWhere('name', $name)->count()) {
@@ -103,20 +102,21 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
                         });
                 });
 
-                Route::prefix('yggc')->group(function () {
-                    Route::middleware(['web', 'auth'])->group(function () {
-                        Route::get('callback', 'OIDCController@passportCallback');
-                        Route::post('callback', 'OIDCController@selectProfile');
-                        Route::get('cancel', 'OIDCController@cancel');
-                    });
-                    Route::middleware(['api', 'LittleSkin\YggdrasilStandalone\Middleware\CheckBearerTokenOAuth:'.Scope::OPENID])
-                        ->get('userinfo', 'OIDCController@getUserInfo');
+                Route::prefix('yggc')->middleware(['web', 'auth'])->group(function () {
+                    Route::get('authorize', 'AuthorizationController@authorize')
+                        ->name('yggc.authorize');
+                    Route::get('select-profile', 'AuthorizationController@showSelectProfile')
+                        ->name('yggc.select-profile');
+                    Route::post('select-profile', 'AuthorizationController@selectProfile');
+                    Route::post('cancel', 'AuthorizationController@cancel')
+                        ->name('yggc.cancel');
                 });
 
-                Route::prefix('.well-known')->group(function () {
-                    Route::get('openid-configuration', 'DiscoveryController@discovery');
-                    Route::get('jwks.json', 'DiscoveryController@jwks');
-                });
+                Route::middleware(['api', 'LittleSkin\YggdrasilStandalone\Middleware\CheckBearerTokenOAuth:'.Scope::OPENID])
+                    ->get('yggc/userinfo', 'OIDCController@getUserInfo');
+
+                Route::get('.well-known/openid-configuration', 'DiscoveryController@discovery');
+                Route::get('.well-known/jwks.json', 'DiscoveryController@jwks');
             });
     });
 
@@ -126,16 +126,7 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
         Hook::pushMiddleware('LittleSkin\YggdrasilStandalone\Middleware\AddApiIndicationHeader');
     }
 
-    if ($request->is('oauth/authorize')) {
+    if ($request->is('yggc/authorize') || $request->is('yggc/select-profile')) {
         Hook::pushMiddleware('LittleSkin\YggdrasilStandalone\Middleware\CheckIfScopeValid');
     }
-
-    Client::retrieved(function (Client $client) use ($request) {
-        if ($request->is('oauth/authorize')) {
-            $yggc_redirect = option('site_url').'/yggc/callback';
-            if (!in_array($yggc_redirect, explode(',', $client->redirect))) {
-                $client->redirect = "$client->redirect,$yggc_redirect";
-            }
-        }
-    });
 };

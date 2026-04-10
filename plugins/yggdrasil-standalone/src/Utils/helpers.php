@@ -4,6 +4,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Vectorface\Whip\Whip;
 
 if (!function_exists('ygg_generate_rsa_keys')) {
@@ -48,14 +49,23 @@ if (!function_exists('ygg_log')) {
     function ygg_log($params)
     {
         if (env('YGG_VERBOSE_LOG')) {
-            $data = array_merge([
+            $data = [
                 'action' => 'undefined',
-                'user_id' => 0,
-                'player_id' => 0,
                 'parameters' => '[]',
                 'ip' => (new Whip())->getValidIpAddress(),
                 'time' => Carbon::now(),
-            ], $params);
+            ];
+
+            if (Schema::hasColumn('ygg_log', 'user_id')) {
+                $data['user_id'] = $params['user_id'] ?? 0;
+                $data['player_id'] = $params['player_id'] ?? 0;
+            } else {
+                $data['email'] = $params['email'] ?? '';
+                $data['name'] = $params['name'] ?? '';
+                $data['user_agent'] = request()->userAgent() ?? '';
+            }
+
+            $data = array_merge($data, $params);
 
             return DB::table('ygg_log')->insert($data);
         }

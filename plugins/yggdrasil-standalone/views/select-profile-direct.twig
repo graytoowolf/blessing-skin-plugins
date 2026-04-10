@@ -5,18 +5,19 @@
 {% block content %}
 <p class="login-box-msg">{{ trans('auth.oauth.authorization.introduction', { name: name }) }}</p>
 <main>
-    <form id="deny-authorization" method="post" action="/yggc/cancel">
+    <form id="deny-authorization" method="post" action="{{ route('yggc.cancel') }}">
         {{ csrf_field() }}
-        {{ method_field('GET') }}
-        <input type="hidden" name="code_id" value="{{ code_id }}">
+        <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
         <input type="hidden" name="state" value="{{ state }}">
     </form>
     {% if availableProfiles %}
-    <form id="select-profile" method="post" action="/yggc/callback">
+    <form id="select-profile" method="post" action="{{ route('yggc.select-profile') }}">
+        {{ csrf_field() }}
+        <input type="hidden" name="client_id" value="{{ client_id }}">
+        <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+        <input type="hidden" name="scope" value="{{ scope }}">
+        <input type="hidden" name="state" value="{{ state }}">
         <div class="form-group">
-            {{ csrf_field() }}
-            <input type="hidden" name="code_id" value="{{ code_id }}">
-            <input type="hidden" name="state" value="{{ state }}">
             <label for="profile-dropdown">{{ trans('LittleSkin\\YggdrasilStandalone::front-end.select-profile.select-profile') }}</label>
             <select required class="form-control" name="selectedProfile" id="profile-dropdown">
                 <option hidden value>{{ trans('LittleSkin\\YggdrasilStandalone::front-end.select-profile.select-profile-dropdown-hidden') }}</option>
@@ -29,7 +30,7 @@
     <button class="btn btn-success btn-block" type="submit" form="select-profile">{{ trans('auth.oauth.authorization.button') }}</button>
     {% else %}
     <div class="alert alert-danger">{{ trans('LittleSkin\\YggdrasilStandalone::front-end.select-profile.no-available-profiles') }}</div>
-    <a href="{{url('/user/player')}}" class="btn btn-primary btn-block">{{ trans('general.player-manage') }}</a>
+    <a href="{{ url('/user/player') }}" class="btn btn-primary btn-block">{{ trans('general.player-manage') }}</a>
     {% endif %}
     <button class="btn btn-default btn-block" type="submit" form="deny-authorization">{{ trans('general.cancel') }}</button>
 </main>

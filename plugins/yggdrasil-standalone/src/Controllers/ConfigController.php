@@ -101,13 +101,18 @@ class ConfigController extends Controller
             $request->getHost(),
         ]))));
 
-        $signaturePublickey = $this->getPrivateKey();
+        try {
+            $signaturePublickey = $this->getPrivateKey();
+        } catch (\Exception $e) {
+            $signaturePublickey = '';
+        }
 
+        $plugin = plugin('yggdrasil-standalone');
         $result = [
             'meta' => [
                 'serverName' => option_localized('site_name'),
                 'implementationName' => 'Yggdrasil Standalone for Blessing Skin',
-                'implementationVersion' => plugin('yggdrasil-standalone')->version,
+                'implementationVersion' => $plugin ? $plugin->version : '1.0.0',
                 'links' => [
                     'homepage' => url('/'),
                 ],

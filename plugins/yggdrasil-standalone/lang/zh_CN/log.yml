@@ -1,7 +1,10 @@
 title: Yggdrasil API 访问日志
 header:
   action: 操作
+  email: 邮箱
+  name: 角色名
   params: 参数
+  user-agent: User Agent
   time: 时间
 actions:
   authenticate: 登录

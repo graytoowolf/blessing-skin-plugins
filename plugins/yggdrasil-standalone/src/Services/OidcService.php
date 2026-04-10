@@ -36,7 +36,7 @@ class OidcService
 
         return [
             'issuer' => $baseUrl,
-            'authorization_endpoint' => $baseUrl.'/oauth/authorize',
+            'authorization_endpoint' => $baseUrl.'/yggc/authorize',
             'token_endpoint' => $baseUrl.'/oauth/token',
             'userinfo_endpoint' => $baseUrl.'/yggc/userinfo',
             'jwks_uri' => $baseUrl.'/.well-known/jwks.json',
