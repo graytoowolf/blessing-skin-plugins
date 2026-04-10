@@ -397,6 +397,7 @@
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
 }
 
 .profile-header {
@@ -422,6 +423,27 @@
 
 .profile-list {
     padding: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.profile-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.profile-list::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.profile-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border-radius: 4px;
+}
+
+.profile-list::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
 }
 
 .profile-option {
@@ -590,6 +612,7 @@
     background: #fafafa;
     transition: all 0.2s ease;
     box-sizing: border-box;
+    margin-bottom: 24px;
 }
 
 .code-input:focus {
