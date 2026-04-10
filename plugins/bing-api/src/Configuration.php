@@ -3,10 +3,10 @@
 namespace bingapi;
 
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 use Exception;
+use Option;
 
 class Configuration
 {
@@ -17,17 +17,11 @@ class Configuration
 
     public function api()
     {
-        $imageUrl = Cache::remember($this->cacheKey, $this->getCacheTtl(), function () {
-            $url = $this->fetchImageUrl();
-            return $url ?? $this->getDefaultImage();
-        });
+        $imageUrl = $this->fetchImageUrl();
 
-        return redirect()->away($imageUrl);
-    }
+        Option::set('home_pic_url', $imageUrl);
 
-    protected function getCacheTtl(): int
-    {
-        return (int) Carbon::tomorrow()->startOfDay()->diffInSeconds(Carbon::now());
+        return response()->json(['success' => true, 'url' => $imageUrl]);
     }
 
     protected function fetchImageUrl()
@@ -45,19 +39,10 @@ class Configuration
             }
 
             $imageUrl = $this->baseUrl . $json['images'][0]['url'];
-            return $this->filterImageUrl($imageUrl);
+            return $imageUrl;
         } catch (Exception $e) {
             report($e);
             return $this->baseUrl . self::DEFAULT_IMAGE;
         }
-    }
-
-    protected function filterImageUrl($imageUrl)
-    {
-        // 移除原始参数
-        $cleanUrl = Str::of($imageUrl)->replace('&rf=LaDigue_1920x1080.jpg&pid=hp', '');
-        
-
-        return $cleanUrl;
     }
 }
