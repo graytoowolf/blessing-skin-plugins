@@ -165,6 +165,7 @@ class Profile
             $profiles[] = [
                 'id' => $uuid,
                 'name' => $player->name,
+                'avatar' => $player->tid_skin ? url('avatar', $player->tid_skin) : null,
             ];
         }
 
