@@ -80,6 +80,12 @@ return [
             });
         }
 
+        if (Schema::hasTable('oauth_refresh_tokens') && !Schema::hasColumn('oauth_refresh_tokens', 'selected_profile')) {
+            Schema::table('oauth_refresh_tokens', function (Blueprint $table) {
+                $table->string('selected_profile', 36)->nullable()->after('expires_at');
+            });
+        }
+
         $items = [
             'ygg_uuid_algorithm' => 'v3',
             'ygg_token_expire_1' => '259200',

@@ -79,9 +79,13 @@ class AccessToken
         $this->jwt = $jwt;
     }
 
-    public static function create(BaseUser $user): AccessToken
+    public static function create(BaseUser $user, ?array $scopes = null): AccessToken
     {
-        $token = $user->createToken('Yggdrasil Standalone', [Scope::PROFILE_SELECT, Scope::SERVER_JOIN])->accessToken;
+        if ($scopes === null) {
+            $scopes = [Scope::PROFILE_SELECT, Scope::SERVER_JOIN];
+        }
+
+        $token = $user->createToken('Yggdrasil Standalone', $scopes)->accessToken;
 
         return new AccessToken($token);
     }
@@ -191,7 +195,8 @@ class AccessToken
 
         $selectedProfile = $this->selectedProfile ?? $uuid;
 
-        $newToken = AccessToken::create($this->owner);
+        $currentScopes = $this->passportToken->scopes ?? [];
+        $newToken = AccessToken::create($this->owner, $currentScopes);
 
         $newTokenDecoded = $this->parser->parse($newToken->jwt);
 

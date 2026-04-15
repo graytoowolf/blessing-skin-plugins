@@ -18,10 +18,11 @@ use YggdrasilStandalone\Models\Profile;
 use YggdrasilStandalone\Models\User;
 use YggdrasilStandalone\Models\UUID;
 use YggdrasilStandalone\Scope;
+use YggdrasilStandalone\Services\OidcService;
 
 class DeviceFlowController extends Controller
 {
-    protected int $deviceCodeExpiresIn = 900;
+    protected int $deviceCodeExpiresIn = 300;
     protected int $pollingInterval = 5;
     protected int $userCodeLength = 8;
 
@@ -66,16 +67,27 @@ class DeviceFlowController extends Controller
         Log::channel('ygg')->info("Device code created for client [{$client->id}], user_code: {$userCode}");
 
         return response()->json([
-            'device_code' => $deviceCode,
             'user_code' => $userCode,
-            'verification_uri' => url('/yggc/device'),
-            'verification_uri_complete' => url('/yggc/device?user_code=' . $userCode),
+            'device_code' => $deviceCode,
+            'verification_uri' => url('/oauth/link'),
+            'verification_uri_complete' => url('/oauth/link?user_code=' . $userCode),
             'expires_in' => $this->deviceCodeExpiresIn,
             'interval' => $this->pollingInterval,
         ]);
     }
 
     public function token(Request $request): JsonResponse
+    {
+        $grantType = $request->input('grant_type');
+
+        if ($grantType === 'refresh_token') {
+            return $this->handleRefreshToken($request);
+        }
+
+        return $this->handleDeviceCode($request);
+    }
+
+    protected function handleDeviceCode(Request $request): JsonResponse
     {
         $validation = Validator::make($request->all(), [
             'grant_type' => ['required', 'in:urn:ietf:params:oauth:grant-type:device_code'],
@@ -86,7 +98,6 @@ class DeviceFlowController extends Controller
         if ($validation->fails()) {
             return response()->json([
                 'error' => 'invalid_request',
-                'error_code' => 1001,
                 'error_description' => 'Missing required parameters',
             ], Response::HTTP_BAD_REQUEST);
         }
@@ -95,7 +106,6 @@ class DeviceFlowController extends Controller
         if (!$client) {
             return response()->json([
                 'error' => 'invalid_client',
-                'error_code' => 1002,
                 'error_description' => 'Unknown client',
             ], Response::HTTP_UNAUTHORIZED);
         }
@@ -108,7 +118,6 @@ class DeviceFlowController extends Controller
         if (!$deviceCode) {
             return response()->json([
                 'error' => 'invalid_grant',
-                'error_code' => 2001,
                 'error_description' => 'Invalid device code',
             ], Response::HTTP_BAD_REQUEST);
         }
@@ -116,7 +125,6 @@ class DeviceFlowController extends Controller
         if ($deviceCode->revoked) {
             return response()->json([
                 'error' => 'invalid_grant',
-                'error_code' => 2002,
                 'error_description' => 'Device code has been revoked',
             ], Response::HTTP_BAD_REQUEST);
         }
@@ -124,7 +132,6 @@ class DeviceFlowController extends Controller
         if (now()->isAfter($deviceCode->expires_at)) {
             return response()->json([
                 'error' => 'expired_token',
-                'error_code' => 2003,
                 'error_description' => 'Device code has expired',
             ], Response::HTTP_BAD_REQUEST);
         }
@@ -132,7 +139,6 @@ class DeviceFlowController extends Controller
         if ($deviceCode->user_id === null) {
             return response()->json([
                 'error' => 'authorization_pending',
-                'error_code' => 3001,
                 'error_description' => 'Authorization is pending',
             ], Response::HTTP_BAD_REQUEST);
         }
@@ -141,7 +147,6 @@ class DeviceFlowController extends Controller
         if (!$user) {
             return response()->json([
                 'error' => 'invalid_grant',
-                'error_code' => 2004,
                 'error_description' => 'User not found',
             ], Response::HTTP_BAD_REQUEST);
         }
@@ -155,12 +160,133 @@ class DeviceFlowController extends Controller
 
         Log::channel('ygg')->info("Device flow completed for user [{$user->uid}]");
 
-        return response()->json([
-            'access_token' => $accessToken->jwt,
+        return response()->json($this->buildTokenResponse(
+            $accessToken,
+            $user,
+            $client,
+            $scopes,
+            $deviceCode->selected_profile
+        ));
+    }
+
+    protected function handleRefreshToken(Request $request): JsonResponse
+    {
+        $validation = Validator::make($request->all(), [
+            'grant_type' => ['required', 'in:refresh_token'],
+            'refresh_token' => ['required', 'string'],
+            'client_id' => ['required', 'string'],
+        ]);
+
+        if ($validation->fails()) {
+            return response()->json([
+                'error' => 'invalid_request',
+                'error_description' => 'Missing required parameters',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        $client = Client::where('id', $request->input('client_id'))->first();
+        if (!$client) {
+            return response()->json([
+                'error' => 'invalid_client',
+                'error_description' => 'Unknown client',
+            ], Response::HTTP_UNAUTHORIZED);
+        }
+
+        $refreshTokenRecord = DB::table('oauth_refresh_tokens')
+            ->where('id', $request->input('refresh_token'))
+            ->first();
+
+        if (!$refreshTokenRecord) {
+            return response()->json([
+                'error' => 'invalid_grant',
+                'error_description' => 'Invalid refresh token',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        if ($refreshTokenRecord->revoked) {
+            return response()->json([
+                'error' => 'invalid_grant',
+                'error_description' => 'Refresh token has been revoked',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        if ($refreshTokenRecord->expires_at && now()->isAfter($refreshTokenRecord->expires_at)) {
+            return response()->json([
+                'error' => 'invalid_grant',
+                'error_description' => 'Refresh token has expired',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        $oldAccessToken = DB::table('oauth_access_tokens')
+            ->where('id', $refreshTokenRecord->access_token_id)
+            ->first();
+
+        if (!$oldAccessToken || $oldAccessToken->revoked) {
+            DB::table('oauth_refresh_tokens')
+                ->where('id', $refreshTokenRecord->id)
+                ->update(['revoked' => true]);
+
+            return response()->json([
+                'error' => 'invalid_grant',
+                'error_description' => 'Associated access token is invalid',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        $user = User::find($oldAccessToken->user_id);
+        if (!$user || $user->permission == User::BANNED) {
+            return response()->json([
+                'error' => 'invalid_grant',
+                'error_description' => 'User not found or banned',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        $selectedProfile = $refreshTokenRecord->selected_profile ?? null;
+        $oldScopes = !empty($oldAccessToken->scopes) ? json_decode($oldAccessToken->scopes, true) : [];
+        $newAccessToken = $this->createAccessToken($user, $client, $oldScopes, $selectedProfile);
+
+        DB::table('oauth_refresh_tokens')
+            ->where('id', $refreshTokenRecord->id)
+            ->update(['revoked' => true]);
+
+        DB::table('oauth_access_tokens')
+            ->where('id', $oldAccessToken->id)
+            ->update(['revoked' => true]);
+
+        Log::channel('ygg')->info("Token refreshed for user [{$user->uid}]" . ($selectedProfile ? " with profile [{$selectedProfile}]" : ""));
+
+        return response()->json($this->buildTokenResponse(
+            $newAccessToken,
+            $user,
+            $client,
+            $oldScopes,
+            $selectedProfile
+        ));
+    }
+
+    protected function buildTokenResponse($accessToken, User $user, Client $client, array $scopes, ?string $selectedProfileUuid): array
+    {
+        $response = [
             'token_type' => 'Bearer',
             'expires_in' => config('passport.expiration.access_token', 259200),
-            'refresh_token' => $this->createRefreshToken($accessToken),
-        ]);
+            'access_token' => $accessToken->jwt,
+        ];
+
+        if (in_array(Scope::OFFLINE_ACCESS, $scopes)) {
+            $response['refresh_token'] = $this->createRefreshToken($accessToken, $selectedProfileUuid);
+        }
+
+        if (in_array(Scope::OPENID, $scopes)) {
+            $oidcService = app(OidcService::class);
+            $response['id_token'] = $oidcService->generateIdTokenWithProfile(
+                $user,
+                $client->id,
+                null,
+                $accessToken->jwt,
+                $selectedProfileUuid
+            );
+        }
+
+        return $response;
     }
 
     public function showVerify(Request $request): \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
@@ -236,7 +362,7 @@ class DeviceFlowController extends Controller
 
             Log::channel('ygg')->info("Device flow denied by user [{$user->uid}]");
 
-            return redirect()->route('yggc.device.result', ['status' => 'denied']);
+            return redirect()->route('oauth.device.result', ['status' => 'denied']);
         }
 
         $scopes = explode(' ', $deviceCode->scopes);
@@ -250,7 +376,7 @@ class DeviceFlowController extends Controller
                     ->where('id', $deviceCode->id)
                     ->update(['revoked' => true]);
 
-                return redirect()->route('yggc.device.result', ['status' => 'no_profiles']);
+                return redirect()->route('oauth.device.result', ['status' => 'no_profiles']);
             }
 
             if (count($availableProfiles) === 1) {
@@ -263,10 +389,10 @@ class DeviceFlowController extends Controller
 
                 Log::channel('ygg')->info("Device flow approved for user [{$user->uid}] with profile [{$availableProfiles[0]['id']}]");
 
-                return redirect()->route('yggc.device.result', ['status' => 'success']);
+                return redirect()->route('oauth.device.result', ['status' => 'success']);
             }
 
-            return redirect()->route('yggc.device.select-profile', [
+            return redirect()->route('oauth.device.select-profile', [
                 'device_code_id' => $deviceCode->id,
             ]);
         }
@@ -277,7 +403,7 @@ class DeviceFlowController extends Controller
 
         Log::channel('ygg')->info("Device flow approved for user [{$user->uid}]");
 
-        return redirect()->route('yggc.device.result', ['status' => 'success']);
+        return redirect()->route('oauth.device.result', ['status' => 'success']);
     }
 
     public function showSelectProfile(Request $request): \Illuminate\Contracts\View\View
@@ -335,7 +461,7 @@ class DeviceFlowController extends Controller
 
         Log::channel('ygg')->info("Device flow: profile [{$selectedProfile}] selected for user [{$user->uid}]");
 
-        return redirect()->route('yggc.device.result', ['status' => 'success']);
+        return redirect()->route('oauth.device.result', ['status' => 'success']);
     }
 
     public function result(Request $request): \Illuminate\Contracts\View\View
@@ -348,24 +474,43 @@ class DeviceFlowController extends Controller
     protected function generateUserCode(): string
     {
         $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        $code = '';
-        for ($i = 0; $i < $this->userCodeLength; $i++) {
-            if ($i > 0 && $i % 4 === 0) {
-                $code .= '-';
+        $maxAttempts = 10;
+
+        for ($attempt = 0; $attempt < $maxAttempts; $attempt++) {
+            $code = '';
+            for ($i = 0; $i < $this->userCodeLength; $i++) {
+                if ($i > 0 && $i % 4 === 0) {
+                    $code .= '-';
+                }
+                $code .= $chars[random_int(0, strlen($chars) - 1)];
             }
-            $code .= $chars[random_int(0, strlen($chars) - 1)];
+
+            if (!DB::table('oauth_device_codes')->where('user_code', $code)->exists()) {
+                return $code;
+            }
         }
-        return $code;
+
+        return $code . '-' . Str::random(4);
     }
 
     protected function generateDeviceCode(): string
     {
+        $maxAttempts = 10;
+
+        for ($attempt = 0; $attempt < $maxAttempts; $attempt++) {
+            $code = Str::random(64);
+
+            if (!DB::table('oauth_device_codes')->where('device_code', $code)->exists()) {
+                return $code;
+            }
+        }
+
         return Str::random(64);
     }
 
     protected function createAccessToken(User $user, Client $client, array $scopes, ?string $selectedProfile = null)
     {
-        $accessToken = \YggdrasilStandalone\Models\AccessToken::create($user);
+        $accessToken = \YggdrasilStandalone\Models\AccessToken::create($user, $scopes);
 
         if ($selectedProfile) {
             $accessToken = $accessToken->refresh($selectedProfile);
@@ -376,7 +521,7 @@ class DeviceFlowController extends Controller
         return $accessToken;
     }
 
-    protected function createRefreshToken($accessToken): string
+    protected function createRefreshToken($accessToken, ?string $selectedProfile = null): string
     {
         $refreshToken = Str::random(64);
 
@@ -385,6 +530,7 @@ class DeviceFlowController extends Controller
             'access_token_id' => $accessToken->id,
             'revoked' => false,
             'expires_at' => now()->addSeconds(config('passport.expiration.refresh_token', 604800)),
+            'selected_profile' => $selectedProfile,
         ]);
 
         return $refreshToken;

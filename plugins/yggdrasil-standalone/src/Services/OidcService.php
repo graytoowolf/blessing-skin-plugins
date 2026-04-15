@@ -37,9 +37,8 @@ class OidcService
         return [
             'issuer' => $baseUrl,
             'authorization_endpoint' => $baseUrl.'/yggc/authorize',
-            'device_authorization_endpoint' => $baseUrl.'/yggc/devicecode',
+            'device_authorization_endpoint' => $baseUrl.'/oauth/device_code',
             'token_endpoint' => $baseUrl.'/oauth/token',
-            'device_token_endpoint' => $baseUrl.'/yggc/device/token',
             'userinfo_endpoint' => $baseUrl.'/yggc/userinfo',
             'jwks_uri' => $baseUrl.'/.well-known/jwks.json',
             'scopes_supported' => array_values(Scope::getAllScopes()),
@@ -94,6 +93,44 @@ class OidcService
         $token = $builder->getToken($this->jwtConfig->signer(), $this->jwtConfig->signingKey());
 
         Log::channel('ygg')->info("ID Token generated for user [{$user->uid}]");
+
+        return $token->toString();
+    }
+
+    public function generateIdTokenWithProfile($user, $clientId, $nonce = null, $accessToken = null, ?string $selectedProfileUuid = null): string
+    {
+        $now = new \DateTimeImmutable();
+
+        $builder = $this->jwtConfig->builder()
+            ->permittedFor($clientId)
+            ->issuedBy($this->issuer)
+            ->issuedAt($now)
+            ->expiresAt($now->modify('+3600 seconds'))
+            ->relatedTo(strval($user->uid))
+            ->withClaim('auth_time', $now->getTimestamp());
+
+        if ($nonce) {
+            $builder = $builder->withClaim('nonce', $nonce);
+        }
+
+        if ($accessToken) {
+            $builder = $builder->withClaim('at_hash', $this->computeAtHash($accessToken));
+        }
+
+        if ($selectedProfileUuid) {
+            $profile = Profile::createFromUuid($selectedProfileUuid);
+            if ($profile) {
+                $selectedProfileData = [
+                    'id' => str_replace('-', '', $profile->uuid),
+                    'name' => $profile->name,
+                ];
+                $builder = $builder->withClaim('selectedProfile', $selectedProfileData);
+            }
+        }
+
+        $token = $builder->getToken($this->jwtConfig->signer(), $this->jwtConfig->signingKey());
+
+        Log::channel('ygg')->info("ID Token generated for user [{$user->uid}]" . ($selectedProfileUuid ? " with profile [{$selectedProfileUuid}]" : ""));
 
         return $token->toString();
     }

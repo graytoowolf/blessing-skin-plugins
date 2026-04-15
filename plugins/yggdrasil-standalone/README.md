@@ -6,7 +6,7 @@
 
 同时，本插件**内嵌了完整的 OpenID Connect Provider 实现**，支持基于 OAuth 2.0 / OpenID Connect 协议的 Yggdrasil Connect 登录方式，**无需额外部署任何外部服务（如 Janus）**。
 
----
+***
 
 ## ✨ 特性
 
@@ -22,17 +22,17 @@
 
 ## 🆚 与原版插件对比
 
-| 特性 | yggdrasil-api | yggdrasil-connect | **yggdrasil-standalone (本插件)** |
-|------|:---:|:---:|:---:|
-| Yggdrasil AuthServer | ✅ | ✅ | ✅ |
-| Yggdrasil SessionServer | ✅ | ✅ | ✅ |
-| 材质上传/重置 API | ✅ | ✅ | ✅ |
-| **OpenID Connect / Yggdrasil Connect** | ❌ | ✅ (需部署 Janus) | ✅ (**内嵌，无需 Janus**) |
-| Discovery Document | ❌ | 由 Janus 提供 | ✅ `/.well-known/openid-configuration` |
-| JWKS 端点 | ❌ | 由 Janus 提供 | ✅ `/.well-known/jwks.json` |
-| ID Token 签发 | ❌ | 由 Janus 签发 | ✅ 内嵌 RS256 签发 |
-| **外部服务依赖** | 无 | **Janus (Node.js)** | **无** |
-| 部署复杂度 | 低 | 高 | **低** |
+| 特性                                     | yggdrasil-api |  yggdrasil-connect  |     **yggdrasil-standalone (本插件)**    |
+| -------------------------------------- | :-----------: | :-----------------: | :-----------------------------------: |
+| Yggdrasil AuthServer                   |       ✅       |          ✅          |                   ✅                   |
+| Yggdrasil SessionServer                |       ✅       |          ✅          |                   ✅                   |
+| 材质上传/重置 API                            |       ✅       |          ✅          |                   ✅                   |
+| **OpenID Connect / Yggdrasil Connect** |       ❌       |    ✅ (需部署 Janus)    |          ✅ (**内嵌，无需 Janus**)          |
+| Discovery Document                     |       ❌       |      由 Janus 提供     | ✅ `/.well-known/openid-configuration` |
+| JWKS 端点                                |       ❌       |      由 Janus 提供     |       ✅ `/.well-known/jwks.json`      |
+| ID Token 签发                            |       ❌       |      由 Janus 签发     |             ✅ 内嵌 RS256 签发             |
+| **外部服务依赖**                             |       无       | **Janus (Node.js)** |                 **无**                 |
+| 部署复杂度                                  |       低       |          高          |                 **低**                 |
 
 ## 📋 环境要求
 
@@ -42,7 +42,7 @@
 - **OpenSSL**（用于 RSA 密钥对生成和 JWT 签名）
 - 以下 PHP 扩展：`openssl`, `json`, `mbstring`
 
-> ⚠️ **不能与 `yggdrasil-connect` 或 `yggdrasil-api` 插件同时启用！**
+> ⚠️ **不能与** **`yggdrasil-connect`** **或** **`yggdrasil-api`** **插件同时启用！**
 
 ## 🚀 安装与配置
 
@@ -83,31 +83,31 @@ php artisan yggc:fix-uuid-table
 
 #### 常规配置
 
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| UUID 生成算法 | v3 | `v3` 与离线 UUID 一致；`v4` 随机生成 |
-| 令牌暂时失效时间 | 259200 (3天) | 令牌在此时间后暂时失效（可刷新） |
-| 令牌完全失效时间 | 604800 (7天) | 令牌在此时间后永久失效 |
-| 令牌数量限制 | 10 | 每个用户最大令牌持有数 |
-| 登录频率限制 | 1000 (ms) | 两次登录之间的最小间隔 |
-| 额外皮肤白名单域名 | 空 | 允许加载皮肤的其他域名 |
-| 批量查询角色数上限 | 5 | 单次请求最多查询的角色数 |
-| 显示快速配置板块 | 开启 | 用户中心首页显示拖拽配置组件 |
-| API 地址指示 (ALI) | 开启 | 在响应头中注入 API 地址 |
+| 参数             | 默认值         | 说明                         |
+| -------------- | ----------- | -------------------------- |
+| UUID 生成算法      | v3          | `v3` 与离线 UUID 一致；`v4` 随机生成 |
+| 令牌暂时失效时间       | 259200 (3天) | 令牌在此时间后暂时失效（可刷新）           |
+| 令牌完全失效时间       | 604800 (7天) | 令牌在此时间后永久失效                |
+| 令牌数量限制         | 10          | 每个用户最大令牌持有数                |
+| 登录频率限制         | 1000 (ms)   | 两次登录之间的最小间隔                |
+| 额外皮肤白名单域名      | 空           | 允许加载皮肤的其他域名                |
+| 批量查询角色数上限      | 5           | 单次请求最多查询的角色数               |
+| 显示快速配置板块       | 开启          | 用户中心首页显示拖拽配置组件             |
+| API 地址指示 (ALI) | 开启          | 在响应头中注入 API 地址             |
 
 #### 密钥对配置
 
-| 参数 | 说明 |
-|------|------|
+| 参数         | 说明                           |
+| ---------- | ---------------------------- |
 | OpenSSL 私钥 | PEM 格式的 RSA-4096 私钥，用于材质属性签名 |
 
 > 首次启用时插件会自动生成密钥对，也可手动点击「生成私钥」按钮创建新的。
 
 #### OpenID Connect 配置
 
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| 禁用 Auth Server | 关闭 | 关闭后只能通过 Yggdrasil Connect 登录 |
+| 参数             | 默认值 | 说明                           |
+| -------------- | --- | ---------------------------- |
+| 禁用 Auth Server | 关闭  | 关闭后只能通过 Yggdrasil Connect 登录 |
 
 ### 第五步：配置启动器
 
@@ -119,52 +119,52 @@ https://你的站点域名/api/yggdrasil
 
 启动器会自动发现 OpenID Connect 配置（通过 Hello 端点返回的 `feature.openid_configuration_url` 字段）。
 
----
+***
 
 ## 🔧 API 端点一览
 
 ### Yggdrasil API
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| `GET` | `/api/yggdrasil` | Hello 端点（服务器元信息 + Discovery URL） |
-| `POST` | `/api/yggdrasil/authserver/authenticate` | 用户认证 |
-| `POST` | `/api/yggdrasil/authserver/signout` | 用户登出 |
-| `POST` | `/api/yggdrasil/authserver/refresh` | 刷新令牌 |
-| `POST` | `/api/yggdrasil/authserver/validate` | 验证令牌 |
-| `POST` | `/api/yggdrasil/authserver/invalidate` | 吊销令牌 |
-| `POST` | `/api/yggdrasil/sessionserver/session/minecraft/join` | 加入服务器 |
-| `GET` | `/api/yggdrasil/sessionserver/session/minecraft/hasJoined` | 检查是否已加入 |
-| `GET` | `/api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}` | 获取角色档案 |
-| `POST` | `/api/yggdrasil/api/profiles/minecraft` | 批量查询角色 |
-| `GET` | `/api/yggdrasil/api/users/profiles/minecraft/{name}` | 单个角色查询 |
-| `PUT` | `/api/yggdrasil/api/user/profile/{uuid}/{type}` | 上传材质 |
-| `DELETE` | `/api/yggdrasil/api/user/profile/{uuid}/{type}` | 重置材质 |
-| `GET` | `/api/yggdrasil/minecraftservices/publickeys` | 获取公钥集 |
+| 方法       | 路径                                                              | 说明                               |
+| -------- | --------------------------------------------------------------- | -------------------------------- |
+| `GET`    | `/api/yggdrasil`                                                | Hello 端点（服务器元信息 + Discovery URL） |
+| `POST`   | `/api/yggdrasil/authserver/authenticate`                        | 用户认证                             |
+| `POST`   | `/api/yggdrasil/authserver/signout`                             | 用户登出                             |
+| `POST`   | `/api/yggdrasil/authserver/refresh`                             | 刷新令牌                             |
+| `POST`   | `/api/yggdrasil/authserver/validate`                            | 验证令牌                             |
+| `POST`   | `/api/yggdrasil/authserver/invalidate`                          | 吊销令牌                             |
+| `POST`   | `/api/yggdrasil/sessionserver/session/minecraft/join`           | 加入服务器                            |
+| `GET`    | `/api/yggdrasil/sessionserver/session/minecraft/hasJoined`      | 检查是否已加入                          |
+| `GET`    | `/api/yggdrasil/sessionserver/session/minecraft/profile/{uuid}` | 获取角色档案                           |
+| `POST`   | `/api/yggdrasil/api/profiles/minecraft`                         | 批量查询角色                           |
+| `GET`    | `/api/yggdrasil/api/users/profiles/minecraft/{name}`            | 单个角色查询                           |
+| `PUT`    | `/api/yggdrasil/api/user/profile/{uuid}/{type}`                 | 上传材质                             |
+| `DELETE` | `/api/yggdrasil/api/user/profile/{uuid}/{type}`                 | 重置材质                             |
+| `GET`    | `/api/yggdrasil/minecraftservices/publickeys`                   | 获取公钥集                            |
 
 ### OpenID Connect 端点（内嵌）
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| `GET` | `/.well-known/openid-configuration` | OIDC Discovery 文档 |
-| `GET` | `/.well-known/jwks.json` | JSON Web Key Set |
-| `GET` | `/yggc/userinfo` | UserInfo 端点（需 Bearer Token） |
-| `GET/POST` | `/yggc/callback` | 授权回调 & 角色选择 |
-| `GET` | `/yggc/cancel` | 取消授权 |
+| 方法         | 路径                                  | 说明                          |
+| ---------- | ----------------------------------- | --------------------------- |
+| `GET`      | `/.well-known/openid-configuration` | OIDC Discovery 文档           |
+| `GET`      | `/.well-known/jwks.json`            | JSON Web Key Set            |
+| `GET`      | `/yggc/userinfo`                    | UserInfo 端点（需 Bearer Token） |
+| `GET/POST` | `/yggc/callback`                    | 授权回调 & 角色选择                 |
+| `GET`      | `/yggc/cancel`                      | 取消授权                        |
 
 ### 支持的 Scopes（作用域）
 
-| Scope | 说明 |
-|-------|------|
-| `openid` | 读取用户身份标识符（sub） |
-| `profile` | 读取用户昵称和头像 |
-| `email` | 读取用户邮箱及验证状态 |
-| `offline_access` | 保持已授予的访问权限（Refresh Token） |
-| `Yggdrasil.PlayerProfiles.Read` | 读取名下所有角色的档案 |
-| `Yggdrasil.PlayerProfiles.Select` | 读取指定角色的档案（触发角色选择页） |
-| `Yggdrasil.Server.Join` | 使用选定角色加入多人游戏 |
+| Scope                             | 说明                        |
+| --------------------------------- | ------------------------- |
+| `openid`                          | 读取用户身份标识符（sub）            |
+| `profile`                         | 读取用户昵称和头像                 |
+| `email`                           | 读取用户邮箱及验证状态               |
+| `offline_access`                  | 保持已授予的访问权限（Refresh Token） |
+| `Yggdrasil.PlayerProfiles.Read`   | 读取名下所有角色的档案               |
+| `Yggdrasil.PlayerProfiles.Select` | 读取指定角色的档案（触发角色选择页）        |
+| `Yggdrasil.Server.Join`           | 使用选定角色加入多人游戏              |
 
----
+***
 
 ## 🏗️ 构建系统说明
 
@@ -257,7 +257,7 @@ Push to master
             └─ Purge jsDelivr CDN cache
 ```
 
----
+***
 
 ## 🔍 详细日志（可选）
 
@@ -269,11 +269,12 @@ YGG_VERBOSE_LOG_DAYS=7
 ```
 
 开启后：
+
 - 日志写入 `storage/logs/yggdrasil.log`
 - 后台管理菜单会出现「Yggdrasil API 访问日志」入口
 - 所有 Yggdrasil API 请求都会被记录（含 IP、参数、时间等）
 
----
+***
 
 ## ⚙️ 从 yggdrasil-connect 迁移
 
@@ -287,20 +288,20 @@ YGG_VERBOSE_LOG_DAYS=7
 
 > 注意：由 Janus 签发的 Access Token（包含 `iss` 声明的）在本插件中将无法被刷新。用户需要重新登录以获取新格式的令牌。
 
----
+***
 
 ## 🐛 故障排除
 
-| 问题 | 解决方案 |
-|------|----------|
-| 启动器报「无法连接到服务器」 | 检查站点是否可通过 HTTPS 访问，API 地址是否正确 |
+| 问题                    | 解决方案                                           |
+| --------------------- | ---------------------------------------------- |
+| 启动器报「无法连接到服务器」        | 检查站点是否可通过 HTTPS 访问，API 地址是否正确                  |
 | 登录提示「无效的 AccessToken」 | 检查 `PASSPORT_PERSONAL_ACCESS_CLIENT_ID` 是否正确设置 |
-| 材质无法加载 | 检查「额外皮肤白名单域名」是否包含你的域名 |
-| 角色选择页面无角色 | 用户需要在皮肤站先创建至少一个角色 |
-| Discovery 端点返回 404 | 确认插件已启用且路由正常注册 |
-| ID Token 验证失败 | 检查站点 URL (`site_url`) 配置是否与实际访问地址一致 |
+| 材质无法加载                | 检查「额外皮肤白名单域名」是否包含你的域名                          |
+| 角色选择页面无角色             | 用户需要在皮肤站先创建至少一个角色                              |
+| Discovery 端点返回 404    | 确认插件已启用且路由正常注册                                 |
+| ID Token 验证失败         | 检查站点 URL (`site_url`) 配置是否与实际访问地址一致            |
 
----
+***
 
 ## 📄 许可证
 

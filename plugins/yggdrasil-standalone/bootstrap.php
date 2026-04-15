@@ -110,23 +110,25 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
                     Route::post('select-profile', 'AuthorizationController@selectProfile');
                     Route::post('cancel', 'AuthorizationController@cancel')
                         ->name('yggc.cancel');
-
-                    Route::get('device', 'DeviceFlowController@showVerify')
-                        ->name('yggc.device');
-                    Route::post('device', 'DeviceFlowController@verify')
-                        ->name('yggc.device.verify');
-                    Route::get('device/select-profile', 'DeviceFlowController@showSelectProfile')
-                        ->name('yggc.device.select-profile');
-                    Route::post('device/select-profile', 'DeviceFlowController@selectProfile');
-                    Route::get('device/result', 'DeviceFlowController@result')
-                        ->name('yggc.device.result');
                 });
 
-                Route::post('yggc/devicecode', 'DeviceFlowController@deviceCode')
-                    ->name('yggc.devicecode');
+                Route::prefix('oauth')->middleware(['web', 'auth'])->group(function () {
+                    Route::get('link', 'DeviceFlowController@showVerify')
+                        ->name('oauth.link');
+                    Route::post('link', 'DeviceFlowController@verify')
+                        ->name('oauth.link.verify');
+                    Route::get('link/select-profile', 'DeviceFlowController@showSelectProfile')
+                        ->name('oauth.device.select-profile');
+                    Route::post('link/select-profile', 'DeviceFlowController@selectProfile');
+                    Route::get('link/result', 'DeviceFlowController@result')
+                        ->name('oauth.device.result');
+                });
 
-                Route::post('yggc/device/token', 'DeviceFlowController@token')
-                    ->name('yggc.device.token');
+                Route::post('oauth/device_code', 'DeviceFlowController@deviceCode')
+                    ->name('oauth.device_code');
+
+                Route::post('oauth/token', 'DeviceFlowController@token')
+                    ->name('oauth.token');
 
                 Route::middleware(['api', 'YggdrasilStandalone\Middleware\CheckBearerTokenOAuth:'.Scope::OPENID])
                     ->get('yggc/userinfo', 'OIDCController@getUserInfo');
@@ -142,7 +144,7 @@ return function (Dispatcher $events, Filter $filter, Request $request) {
         Hook::pushMiddleware('YggdrasilStandalone\Middleware\AddApiIndicationHeader');
     }
 
-    if ($request->is('yggc/authorize') || $request->is('yggc/select-profile')) {
+    if ($request->is('yggc/authorize') || $request->is('yggc/select-profile') || $request->is('oauth/link*')) {
         Hook::pushMiddleware('YggdrasilStandalone\Middleware\CheckIfScopeValid');
     }
 };
