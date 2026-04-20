@@ -1,0 +1,93 @@
+my_servers: 我的服务器
+admin_servers: 服务器管理
+created: 服务器创建成功
+updated: 服务器信息已更新
+deleted: 服务器已删除
+joined: 成功加入服务器
+left: 已退出服务器
+not_member: 你不是该服务器的成员
+already_member: 你已经是该服务器的成员
+invite_only: 该服务器仅限邀请加入
+invite_not_found: 邀请码不存在
+invite_expired: 邀请码已失效或已过期
+invite_created: 邀请码创建成功
+invite_deleted: 邀请码已删除
+you_are_banned: 你已被该服务器封禁
+no_permission: 你没有权限执行此操作
+owner_cannot_leave: 服务器创建者无法退出服务器
+cannot_remove_owner: 无法移除服务器创建者
+cannot_change_owner_role: 无法修改服务器创建者的角色
+cannot_ban_owner: 无法封禁服务器创建者
+already_banned: 该用户已被封禁
+not_banned: 该用户未被封禁
+user_banned: 用户已被封禁
+user_unbanned: 用户已解封
+member_removed: 成员已移除
+role_updated: 角色已更新
+application_pending: 你已提交申请，请等待审核
+application_submitted: 申请已提交，请等待审核
+application_not_found: 申请不存在
+application_approved: 申请已通过
+application_rejected: 申请已拒绝
+
+page:
+  title: 我的服务器
+  create: 创建服务器
+  join_server: 加入服务器
+  server_id: 服务器 ID
+  invite_code: 邀请码
+  join: 加入
+  use_invite: 使用邀请码
+  server_detail: 服务器详情
+
+manage:
+  title: 服务器管理
+  basic_info: 基本信息
+  server_info: 服务器信息
+  api_url: API 地址
+  api_url_hint: 在 Minecraft 服务器的 authlib-injector 配置中使用此 URL
+  copy: 复制
+  name: 名称
+  description: 描述
+  description_optional: 可选
+  join_mode: 加入方式
+  free_join: 自由加入
+  approval_required: 需要审核
+  invite_only: 仅限邀请
+  require_server_for_join: 加入服务器需要先加入该服务器（用户必须加入该服务器才能使用此服务器的 API 加入 Minecraft 服务器）
+  save: 保存
+  close: 关闭
+  search: 搜索
+  all_status: 全部状态
+  members: 成员列表
+  user: 用户
+  role: 角色
+  admin: 管理员
+  member: 成员
+  status: 状态
+  status_normal: 正常
+  status_banned: 已封禁
+  all: 全部
+  search_placeholder: 搜索用户名
+  joined_at: 加入时间
+  actions: 操作
+  dissolve: 解散
+  bans: 封禁列表
+  user_id: 用户 ID
+  reason: 原因
+  user_id_required: 请输入用户 ID
+  invites: 邀请码
+  code: 邀请码
+  used: 已使用
+  max_uses: 最大使用次数
+  expires_at: 过期时间
+  create_invite: 创建邀请
+  create: 创建
+  applications: 加入申请
+  applied_at: 申请时间
+
+admin:
+  title: 服务器管理
+  list_title: 所有服务器
+  owner: 创建者
+  created_at: 创建时间

@@ -1,0 +1,93 @@
+my_servers: My Servers
+admin_servers: Server Management
+created: Server created successfully
+updated: Server information updated
+deleted: Server deleted
+joined: Successfully joined the server
+left: Left the server
+not_member: You are not a member of this server
+already_member: You are already a member of this server
+invite_only: This server is invite only
+invite_not_found: Invite code not found
+invite_expired: Invite code is invalid or expired
+invite_created: Invite code created
+invite_deleted: Invite code deleted
+you_are_banned: You have been banned from this server
+no_permission: You do not have permission to perform this action
+owner_cannot_leave: Server owner cannot leave the server
+cannot_remove_owner: Cannot remove the server owner
+cannot_change_owner_role: Cannot change the server owner's role
+cannot_ban_owner: Cannot ban the server owner
+already_banned: User is already banned
+not_banned: User is not banned
+user_banned: User has been banned
+user_unbanned: User has been unbanned
+member_removed: Member removed
+role_updated: Role updated
+application_pending: You have already submitted an application, please wait for review
+application_submitted: Application submitted, please wait for review
+application_not_found: Application not found
+application_approved: Application approved
+application_rejected: Application rejected
+
+page:
+  title: My Servers
+  create: Create Server
+  join_server: Join Server
+  server_id: Server ID
+  invite_code: Invite Code
+  join: Join
+  use_invite: Use Invite
+  server_detail: Server Detail
+
+manage:
+  title: Server Management
+  basic_info: Basic Info
+  server_info: Server Info
+  api_url: API URL
+  api_url_hint: Use this URL in your Minecraft server's authlib-injector configuration
+  copy: Copy
+  name: Name
+  description: Description
+  description_optional: Optional
+  join_mode: Join Mode
+  free_join: Free Join
+  approval_required: Approval Required
+  invite_only: Invite Only
+  require_server_for_join: Require server membership for joining (Users must join this server to use this server's API to join the Minecraft server)
+  save: Save
+  close: Close
+  search: Search
+  all_status: All Status
+  members: Members
+  user: User
+  role: Role
+  admin: Admin
+  member: Member
+  status: Status
+  status_normal: Normal
+  status_banned: Banned
+  all: All
+  search_placeholder: Search username
+  joined_at: Joined At
+  actions: Actions
+  dissolve: Dissolve
+  bans: Bans
+  user_id: User ID
+  reason: Reason
+  user_id_required: Please enter user ID
+  invites: Invites
+  code: Code
+  used: Used
+  max_uses: Max Uses
+  expires_at: Expires At
+  create_invite: Create Invite
+  create: Create
+  applications: Applications
+  applied_at: Applied At
+
+admin:
+  title: Server Management
+  list_title: All Servers
+  owner: Owner
+  created_at: Created At

@@ -5,7 +5,6 @@ Route::any('', 'ConfigController@hello');
 Route::prefix('authserver')
     ->middleware(['Yggdrasil\Middleware\CheckContentType'])
     ->group(function () {
-        // 防止暴力破解密码
         Route::middleware(['Yggdrasil\Middleware\Throttle'])
             ->group(function () {
                 Route::post('authenticate', 'AuthController@authenticate');
@@ -24,6 +23,13 @@ Route::prefix('sessionserver/session/minecraft')->group(function () {
 
     Route::get('profile/{uuid}', 'ProfileController@getProfileFromUuid');
 });
+
+Route::prefix('{group_id}/sessionserver/session/minecraft')
+    ->where(['group_id' => '[0-9]+'])
+    ->group(function () {
+        Route::post('join', 'SessionController@joinServerWithGroup');
+        Route::get('hasJoined', 'SessionController@hasJoinedServerWithGroup');
+    });
 
 Route::post('api/profiles/minecraft', 'ProfileController@searchMultipleProfiles');
 Route::get('api/users/profiles/minecraft/{username}', 'ProfileController@searchSingleProfile');

@@ -1,2 +1,44 @@
 key-generated: 成功生成了一个新的 4096 bit OpenSSL RSA 私钥
 copied: 已复制
+
+server:
+  page:
+    confirm_leave: 确定要退出该服务器吗？
+    name_required: 请输入服务器名称
+    server_id_required: 请输入服务器 ID
+    invite_code_required: 请输入邀请码
+    error: 操作失败
+    server_detail: 服务器详情
+
+  manage:
+    admin: 管理员
+    member: 成员
+    status_normal: 正常
+    status_banned: 已封禁
+    free_join: 自由加入
+    approval_required: 需要审核
+    invite_only: 仅限邀请
+    join_mode: 加入方式
+    members: 成员列表
+    description: 描述
+    api_url: API 地址
+    save: 保存
+    set_admin: 设为管理员
+    set_member: 设为成员
+    confirm_remove: 确定要移除该成员吗？
+    confirm_dissolve: 确定要解散该服务器吗？此操作不可恢复，所有成员将被移除。
+    ban: 封禁
+    remove: 移除
+    unban: 解封
+    ban_reason_prompt: 请输入封禁 {user} 的原因（可选）
+    delete: 删除
+    valid: 有效
+    expired: 已失效
+    copied: 已复制
+    approve: 通过
+    reject: 拒绝
+    no_data: 暂无数据
+
+  admin:
+    confirm_delete: 确定要删除该服务器吗？此操作不可恢复。
+    confirm_remove: 确定要移除该成员吗？

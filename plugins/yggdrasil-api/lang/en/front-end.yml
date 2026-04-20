@@ -1,2 +1,44 @@
 key-generated: An 4096 bit OpenSSL RSA private key is generated.
 copied: Copied
+
+server:
+  page:
+    confirm_leave: Are you sure you want to leave this server?
+    name_required: Please enter server name
+    server_id_required: Please enter server ID
+    invite_code_required: Please enter invite code
+    error: Operation failed
+    server_detail: Server Detail
+
+  manage:
+    admin: Admin
+    member: Member
+    status_normal: Normal
+    status_banned: Banned
+    free_join: Free Join
+    approval_required: Approval Required
+    invite_only: Invite Only
+    join_mode: Join Mode
+    members: Members
+    description: Description
+    api_url: API URL
+    save: Save
+    set_admin: Set as Admin
+    set_member: Set as Member
+    confirm_remove: Are you sure you want to remove this member?
+    confirm_dissolve: Are you sure you want to dissolve this server? This action cannot be undone and all members will be removed.
+    ban: Ban
+    remove: Remove
+    unban: Unban
+    ban_reason_prompt: Enter ban reason for {user} (optional)
+    delete: Delete
+    valid: Valid
+    expired: Expired
+    copied: Copied
+    approve: Approve
+    reject: Reject
+    no_data: No data
+
+  admin:
+    confirm_delete: Are you sure you want to delete this server? This action cannot be undone.
+    confirm_remove: Are you sure you want to remove this member?
