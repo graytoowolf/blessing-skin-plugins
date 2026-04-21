@@ -123,6 +123,7 @@ return function (Filter $filter, Dispatcher $events) {
                 Route::get('/list', 'ServerController@list');
                 Route::post('/', 'ServerController@create');
                 Route::post('/join', 'ServerController@join');
+                Route::get('/invite/{code}', 'ServerController@invitePage');
                 Route::get('/{id}', 'ServerController@show');
                 Route::put('/{id}', 'ServerController@update');
                 Route::delete('/{id}', 'ServerController@leave');

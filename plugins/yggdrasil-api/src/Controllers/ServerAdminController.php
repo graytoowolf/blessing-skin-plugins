@@ -261,11 +261,14 @@ class ServerAdminController extends Controller
             ->with('creator')
             ->get();
 
+        $baseUrl = url('/user/servers/invite');
+
         return json([
-            'invites' => $invites->map(function ($invite) {
+            'invites' => $invites->map(function ($invite) use ($baseUrl) {
                 return [
                     'id' => $invite->id,
                     'code' => $invite->code,
+                    'invite_url' => $baseUrl.'/'.$invite->code,
                     'created_by' => $invite->created_by,
                     'creator' => $invite->creator,
                     'expires_at' => $invite->expires_at,
@@ -296,10 +299,18 @@ class ServerAdminController extends Controller
             'used_count' => 0,
         ]);
 
+        $baseUrl = url('/user/servers/invite');
+
         return json([
             'code' => 0,
             'message' => trans('Yggdrasil::server.invite_created'),
-            'invite' => $invite,
+            'invite' => [
+                'id' => $invite->id,
+                'code' => $invite->code,
+                'invite_url' => $baseUrl.'/'.$invite->code,
+                'expires_at' => $invite->expires_at,
+                'max_uses' => $invite->max_uses,
+            ],
         ]);
     }
 

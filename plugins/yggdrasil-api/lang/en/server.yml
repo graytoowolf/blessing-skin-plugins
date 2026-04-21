@@ -4,14 +4,17 @@ created: Server created successfully
 updated: Server information updated
 deleted: Server deleted
 joined: Successfully joined the server
+joined_via_link: Successfully joined the server via invite link
 left: Left the server
 not_member: You are not a member of this server
 already_member: You are already a member of this server
 invite_only: This server is invite only
-invite_not_found: Invite code not found
-invite_expired: Invite code is invalid or expired
-invite_created: Invite code created
-invite_deleted: Invite code deleted
+invite_not_found: Invite link not found
+invite_expired: Invite link is invalid or expired
+invite_created: Invite link created
+invite_deleted: Invite link deleted
+invite_link: Invite Link
+invite_error: Invite Link Error
 you_are_banned: You have been banned from this server
 no_permission: You do not have permission to perform this action
 owner_cannot_leave: Server owner cannot leave the server
@@ -76,13 +79,15 @@ manage:
   user_id: User ID
   reason: Reason
   user_id_required: Please enter user ID
-  invites: Invites
+  invites: Invite Links
   code: Code
   used: Used
   max_uses: Max Uses
   expires_at: Expires At
-  create_invite: Create Invite
+  create_invite: Create Invite Link
   create: Create
+  copy_link: Copy Link
+  link_copied: Invite link copied to clipboard
   applications: Applications
   applied_at: Applied At
 

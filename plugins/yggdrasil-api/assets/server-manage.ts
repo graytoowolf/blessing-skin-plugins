@@ -216,11 +216,20 @@ function loadInvites() {
 
     invites.forEach((i: any) => {
       const row = cloneTemplate('tpl-invite-row')
-      const codeEl = row.querySelector('.f-code')
+      const urlEl = row.querySelector('.f-invite-url')
+      const copyBtn = row.querySelector('.copy-invite-btn')
       const statusBadgeEl = row.querySelector('.f-status-badge')
       const deleteBtn = row.querySelector('.delete-invite-btn')
 
-      if (codeEl) codeEl.textContent = i.code
+      if (urlEl) {
+        urlEl.textContent = i.invite_url
+        urlEl.setAttribute('title', i.invite_url)
+      }
+
+      if (copyBtn) {
+        copyBtn.setAttribute('data-url', i.invite_url)
+        copyBtn.setAttribute('title', t('yggdrasil-api.server.manage.copy_link'))
+      }
 
       if (statusBadgeEl) {
         if (i.is_valid) {
@@ -431,7 +440,13 @@ $(() => {
         expires_at: expiresAt || null
       })
       if (response.code === 0) {
-        notify.toast.success(`${response.message}: ${response.invite.code}`)
+        const inviteUrl = response.invite.invite_url
+        notify.toast.success(t('yggdrasil-api.server.manage.invite_created'))
+        if (inviteUrl) {
+          navigator.clipboard.writeText(inviteUrl).then(() => {
+            notify.toast.info(t('yggdrasil-api.server.manage.link_copied'))
+          })
+        }
         if (maxUsesInput) maxUsesInput.value = ''
         if (expiresAtInput) expiresAtInput.value = ''
         loadInvites()
@@ -441,6 +456,17 @@ $(() => {
     } catch (e) {
       console.error(e)
       notify.toast.error(t('yggdrasil-api.server.page.error'))
+    }
+  })
+
+  $(document).on('click', '.copy-invite-btn', function() {
+    const url = $(this).data('url')
+    if (url) {
+      navigator.clipboard.writeText(url).then(() => {
+        notify.toast.success(t('yggdrasil-api.server.manage.link_copied'))
+      }).catch(() => {
+        notify.toast.error(t('yggdrasil-api.server.page.error'))
+      })
     }
   })
 

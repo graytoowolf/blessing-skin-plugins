@@ -35,6 +35,9 @@ server:
     valid: Valid
     expired: Expired
     copied: Copied
+    copy_link: Copy Link
+    link_copied: Invite link copied
+    invite_created: Invite link created
     approve: Approve
     reject: Reject
     no_data: No data

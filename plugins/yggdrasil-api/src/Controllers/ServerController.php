@@ -34,6 +34,49 @@ class ServerController extends Controller
         return view('Yggdrasil::server-manage', ['server' => $server]);
     }
 
+    public function invitePage($code)
+    {
+        $invite = ServerInvite::where('code', $code)->with('server.owner')->first();
+
+        if (!$invite) {
+            return view('Yggdrasil::invite-error', [
+                'error' => trans('Yggdrasil::server.invite_not_found'),
+            ]);
+        }
+
+        if (!$invite->isValid()) {
+            return view('Yggdrasil::invite-error', [
+                'error' => trans('Yggdrasil::server.invite_expired'),
+                'server' => $invite->server,
+            ]);
+        }
+
+        $server = $invite->server;
+        $user = auth()->user();
+
+        if ($server->isBanned($user->uid)) {
+            return view('Yggdrasil::invite-error', [
+                'error' => trans('Yggdrasil::server.you_are_banned'),
+                'server' => $server,
+            ]);
+        }
+
+        if ($server->isMember($user->uid)) {
+            return redirect('/user/servers')->with('msg', trans('Yggdrasil::server.already_member'));
+        }
+
+        ServerMember::create([
+            'server_id' => $server->id,
+            'user_id' => $user->uid,
+            'role' => 'member',
+            'status' => ServerMember::STATUS_NORMAL,
+        ]);
+
+        $invite->increment('used_count');
+
+        return redirect('/user/servers')->with('msg', trans('Yggdrasil::server.joined_via_link'));
+    }
+
     public function list(Request $request)
     {
         $user = $request->user();

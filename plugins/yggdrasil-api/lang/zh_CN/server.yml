@@ -4,14 +4,17 @@ created: 服务器创建成功
 updated: 服务器信息已更新
 deleted: 服务器已删除
 joined: 成功加入服务器
+joined_via_link: 通过邀请链接成功加入服务器
 left: 已退出服务器
 not_member: 你不是该服务器的成员
 already_member: 你已经是该服务器的成员
 invite_only: 该服务器仅限邀请加入
-invite_not_found: 邀请码不存在
-invite_expired: 邀请码已失效或已过期
-invite_created: 邀请码创建成功
-invite_deleted: 邀请码已删除
+invite_not_found: 邀请链接不存在
+invite_expired: 邀请链接已失效或已过期
+invite_created: 邀请链接创建成功
+invite_deleted: 邀请链接已删除
+invite_link: 邀请链接
+invite_error: 邀请链接错误
 you_are_banned: 你已被该服务器封禁
 no_permission: 你没有权限执行此操作
 owner_cannot_leave: 服务器创建者无法退出服务器
@@ -76,13 +79,15 @@ manage:
   user_id: 用户 ID
   reason: 原因
   user_id_required: 请输入用户 ID
-  invites: 邀请码
+  invites: 邀请链接
   code: 邀请码
   used: 已使用
   max_uses: 最大使用次数
   expires_at: 过期时间
-  create_invite: 创建邀请
+  create_invite: 创建邀请链接
   create: 创建
+  copy_link: 复制链接
+  link_copied: 邀请链接已复制到剪贴板
   applications: 加入申请
   applied_at: 申请时间
 

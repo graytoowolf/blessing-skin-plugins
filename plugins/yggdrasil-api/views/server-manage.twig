@@ -204,7 +204,14 @@
 
 <template id="tpl-invite-row">
   <tr>
-    <td><code class="f-code"></code></td>
+    <td>
+      <div class="d-flex align-items-center">
+        <code class="f-invite-url text-truncate" style="max-width: 300px;"></code>
+        <button class="btn btn-sm btn-outline-secondary ml-2 copy-invite-btn" title="">
+          <i class="fa fa-copy"></i>
+        </button>
+      </div>
+    </td>
     <td><span class="badge f-status-badge"></span></td>
     <td>
       <button class="btn btn-sm btn-outline-danger delete-invite-btn" title="">
