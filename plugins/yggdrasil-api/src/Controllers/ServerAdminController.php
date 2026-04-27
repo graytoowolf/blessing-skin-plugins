@@ -72,16 +72,16 @@ class ServerAdminController extends Controller
         $server = Server::findOrFail($serverId);
         $this->checkAdminAccess($server, $request->user());
 
-        if ($server->owner_id === $userId) {
-            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_remove_owner')], 400);
-        }
-
         $member = ServerMember::where('server_id', $serverId)
             ->where('user_id', $userId)
             ->first();
 
         if (!$member) {
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.not_member')], 404);
+        }
+
+        if ($member->isOwner()) {
+            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_remove_owner')], 400);
         }
 
         $member->delete();
@@ -92,25 +92,29 @@ class ServerAdminController extends Controller
     public function setRole(Request $request, $serverId, $userId)
     {
         $server = Server::findOrFail($serverId);
-        $this->checkAdminAccess($server, $request->user());
+        $user = $request->user();
 
         $data = $request->validate([
             'role' => 'required|in:admin,member',
         ]);
 
-        if ($server->owner_id === $userId) {
-            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_change_owner_role')], 400);
-        }
-
-        $member = ServerMember::where('server_id', $serverId)
+        $targetMember = ServerMember::where('server_id', $serverId)
             ->where('user_id', $userId)
             ->first();
 
-        if (!$member) {
+        if (!$targetMember) {
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.not_member')], 404);
         }
 
-        $member->update(['role' => $data['role']]);
+        if ($targetMember->isOwner()) {
+            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_change_owner_role')], 400);
+        }
+
+        if (!$server->isOwner($user->uid) && !$user->isAdmin()) {
+            return json(['code' => 1, 'message' => trans('Yggdrasil::server.no_permission_set_admin')], 403);
+        }
+
+        $targetMember->update(['role' => $data['role']]);
 
         return json(['code' => 0, 'message' => trans('Yggdrasil::server.role_updated')]);
     }
@@ -124,16 +128,16 @@ class ServerAdminController extends Controller
             'reason' => 'nullable|string|max:255',
         ]);
 
-        if ($server->owner_id === $userId) {
-            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_ban_owner')], 400);
-        }
-
         $member = ServerMember::where('server_id', $serverId)
             ->where('user_id', $userId)
             ->first();
 
         if (!$member) {
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.not_member')], 404);
+        }
+
+        if ($member->isOwner()) {
+            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_ban_owner')], 400);
         }
 
         if ($member->isBanned()) {

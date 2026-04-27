@@ -17,6 +17,7 @@ invite_link: Invite Link
 invite_error: Invite Link Error
 you_are_banned: You have been banned from this server
 no_permission: You do not have permission to perform this action
+no_permission_set_admin: Only the owner can set administrators
 owner_cannot_leave: Server owner cannot leave the server
 cannot_remove_owner: Cannot remove the server owner
 cannot_change_owner_role: Cannot change the server owner's role
@@ -65,6 +66,8 @@ manage:
   members: Members
   user: User
   role: Role
+  owner: Owner
+  owner_desc: Server Owner
   admin: Admin
   member: Member
   status: Status

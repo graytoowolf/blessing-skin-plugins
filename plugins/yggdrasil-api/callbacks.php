@@ -50,7 +50,7 @@ return [
                 $table->increments('id');
                 $table->integer('server_id')->unsigned();
                 $table->integer('user_id')->unsigned();
-                $table->enum('role', ['admin', 'member'])->default('member');
+                $table->enum('role', ['owner', 'admin', 'member'])->default('member');
                 $table->enum('status', ['normal', 'banned'])->default('normal');
                 $table->string('ban_reason')->nullable();
                 $table->timestamp('banned_at')->nullable();
@@ -58,6 +58,17 @@ return [
                 $table->timestamp('joined_at')->useCurrent();
                 $table->unique(['server_id', 'user_id']);
             });
+        }
+
+        if (Schema::hasTable('server_members')) {
+            $doctrineTable = Schema::getConnection()->getDoctrineSchemaManager()->listTableDetails('server_members');
+            $doctrineColumn = $doctrineTable->getColumn('role');
+            $currentValues = method_exists($doctrineColumn, 'getValues') ? $doctrineColumn->getValues() : [];
+            if (!in_array('owner', $currentValues)) {
+                Schema::table('server_members', function ($table) {
+                    $table->enum('role', ['owner', 'admin', 'member'])->default('member')->change();
+                });
+            }
         }
 
         if (!Schema::hasTable('server_invites')) {

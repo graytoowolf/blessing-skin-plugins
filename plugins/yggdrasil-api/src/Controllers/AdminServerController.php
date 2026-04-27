@@ -79,16 +79,16 @@ class AdminServerController extends Controller
     {
         $server = Server::findOrFail($serverId);
 
-        if ($server->owner_id === $userId) {
-            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_remove_owner')], 400);
-        }
-
         $member = ServerMember::where('server_id', $serverId)
             ->where('user_id', $userId)
             ->first();
 
         if (!$member) {
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.not_member')], 404);
+        }
+
+        if ($member->isOwner()) {
+            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_remove_owner')], 400);
         }
 
         $member->delete();
@@ -104,16 +104,16 @@ class AdminServerController extends Controller
             'reason' => 'nullable|string|max:255',
         ]);
 
-        if ($server->owner_id === $userId) {
-            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_ban_owner')], 400);
-        }
-
         $member = ServerMember::where('server_id', $serverId)
             ->where('user_id', $userId)
             ->first();
 
         if (!$member) {
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.not_member')], 404);
+        }
+
+        if ($member->isOwner()) {
+            return json(['code' => 1, 'message' => trans('Yggdrasil::server.cannot_ban_owner')], 400);
         }
 
         if ($member->isBanned()) {

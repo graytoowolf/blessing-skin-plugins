@@ -11,6 +11,8 @@ server:
     server_detail: 服务器详情
 
   manage:
+    owner: 创建者
+    owner_desc: 服务器创建者
     admin: 管理员
     member: 成员
     status_normal: 正常

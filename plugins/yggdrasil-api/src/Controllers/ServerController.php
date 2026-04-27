@@ -122,7 +122,7 @@ class ServerController extends Controller
         ServerMember::create([
             'server_id' => $server->id,
             'user_id' => $user->uid,
-            'role' => 'admin',
+            'role' => ServerMember::ROLE_OWNER,
             'status' => ServerMember::STATUS_NORMAL,
         ]);
 
@@ -269,7 +269,7 @@ class ServerController extends Controller
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.not_member')], 400);
         }
 
-        if ($server->owner_id === $user->uid) {
+        if ($member->isOwner()) {
             ServerMember::where('server_id', $server->id)->delete();
             ServerInvite::where('server_id', $server->id)->delete();
             ServerApplication::where('server_id', $server->id)->delete();
@@ -313,7 +313,7 @@ class ServerController extends Controller
         $server = Server::findOrFail($id);
         $user = $request->user();
 
-        if ($server->owner_id !== $user->uid && !$user->isAdmin()) {
+        if (!$server->isOwner($user->uid) && !$user->isAdmin()) {
             return json(['code' => 1, 'message' => trans('Yggdrasil::server.no_permission')], 403);
         }
 

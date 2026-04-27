@@ -17,6 +17,7 @@ invite_link: 邀请链接
 invite_error: 邀请链接错误
 you_are_banned: 你已被该服务器封禁
 no_permission: 你没有权限执行此操作
+no_permission_set_admin: 只有创建者才能设置管理员
 owner_cannot_leave: 服务器创建者无法退出服务器
 cannot_remove_owner: 无法移除服务器创建者
 cannot_change_owner_role: 无法修改服务器创建者的角色
@@ -65,6 +66,8 @@ manage:
   members: 成员列表
   user: 用户
   role: 角色
+  owner: 创建者
+  owner_desc: 服务器创建者
   admin: 管理员
   member: 成员
   status: 状态

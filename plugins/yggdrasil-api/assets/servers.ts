@@ -96,7 +96,10 @@ function loadServers() {
       if (joinModeEl) joinModeEl.textContent = joinModeText
 
       if (roleBadgeEl) {
-        if (server.role === 'admin') {
+        if (server.role === 'owner') {
+          roleBadgeEl.classList.add('badge-warning')
+          roleBadgeEl.textContent = t('yggdrasil-api.server.manage.owner')
+        } else if (server.role === 'admin') {
           roleBadgeEl.classList.add('badge-primary')
           roleBadgeEl.textContent = t('yggdrasil-api.server.manage.admin')
         } else {
@@ -112,7 +115,7 @@ function loadServers() {
         viewBtn.setAttribute('title', t('yggdrasil-api.server.page.server_detail'))
       }
 
-      if (server.role === 'admin') {
+      if (server.role === 'owner' || server.role === 'admin') {
         if (manageBtn) {
           manageBtn.setAttribute('href', `/user/servers/${server.id}/manage`)
           manageBtn.setAttribute('title', t('yggdrasil-api.server.manage.title'))

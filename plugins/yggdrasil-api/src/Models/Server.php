@@ -67,12 +67,35 @@ class Server extends Model
             ->exists();
     }
 
+    public function isOwner($userId)
+    {
+        return $this->members()
+            ->where('user_id', $userId)
+            ->where('role', ServerMember::ROLE_OWNER)
+            ->exists();
+    }
+
     public function isAdmin($userId)
     {
         return $this->members()
             ->where('user_id', $userId)
-            ->where('role', 'admin')
+            ->whereIn('role', [ServerMember::ROLE_OWNER, ServerMember::ROLE_ADMIN])
             ->exists();
+    }
+
+    public function canManageMembers($userId)
+    {
+        return $this->isAdmin($userId);
+    }
+
+    public function canManageAdmins($userId)
+    {
+        return $this->isOwner($userId);
+    }
+
+    public function canDissolve($userId)
+    {
+        return $this->isOwner($userId);
     }
 
     public function getMember($userId)

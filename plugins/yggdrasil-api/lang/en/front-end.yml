@@ -11,6 +11,8 @@ server:
     server_detail: Server Detail
 
   manage:
+    owner: Owner
+    owner_desc: Server Owner
     admin: Admin
     member: Member
     status_normal: Normal

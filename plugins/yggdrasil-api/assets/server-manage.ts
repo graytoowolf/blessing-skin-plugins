@@ -121,7 +121,10 @@ function loadMembers() {
       if (joinedAtEl) joinedAtEl.textContent = m.joined_at
 
       if (roleBadgeEl) {
-        if (m.role === 'admin') {
+        if (m.role === 'owner') {
+          roleBadgeEl.classList.add('badge-warning')
+          roleBadgeEl.textContent = t('yggdrasil-api.server.manage.owner')
+        } else if (m.role === 'admin') {
           roleBadgeEl.classList.add('badge-primary')
           roleBadgeEl.textContent = t('yggdrasil-api.server.manage.admin')
         } else {
@@ -149,7 +152,12 @@ function loadMembers() {
       }
 
       if (actionsEl) {
-        if (m.status === 'banned') {
+        if (m.role === 'owner') {
+          const ownerBadge = document.createElement('span')
+          ownerBadge.className = 'text-muted small'
+          ownerBadge.textContent = t('yggdrasil-api.server.manage.owner_desc')
+          actionsEl.appendChild(ownerBadge)
+        } else if (m.status === 'banned') {
           const unbanBtn = document.createElement('button')
           unbanBtn.className = 'btn btn-sm btn-outline-success unban-btn'
           unbanBtn.setAttribute('data-id', m.user_id.toString())
@@ -158,16 +166,25 @@ function loadMembers() {
           unbanBtn.appendChild(icon)
           unbanBtn.appendChild(document.createTextNode(t('yggdrasil-api.server.manage.unban')))
           actionsEl.appendChild(unbanBtn)
+
+          const removeBtn = document.createElement('button')
+          removeBtn.className = 'btn btn-sm btn-outline-danger remove-member-btn ml-1'
+          removeBtn.setAttribute('data-id', m.user_id.toString())
+          removeBtn.setAttribute('title', t('yggdrasil-api.server.manage.remove'))
+          const removeIcon = document.createElement('i')
+          removeIcon.className = 'fa fa-trash'
+          removeBtn.appendChild(removeIcon)
+          actionsEl.appendChild(removeBtn)
         } else {
           if (m.role === 'admin') {
             const setMemberBtn = document.createElement('button')
-            setMemberBtn.className = 'btn btn-sm btn-outline-secondary mr-1'
+            setMemberBtn.className = 'btn btn-sm btn-outline-secondary mr-1 set-member-btn'
             setMemberBtn.setAttribute('data-id', m.user_id.toString())
             setMemberBtn.textContent = t('yggdrasil-api.server.manage.set_member')
             actionsEl.appendChild(setMemberBtn)
           } else {
             const setAdminBtn = document.createElement('button')
-            setAdminBtn.className = 'btn btn-sm btn-outline-primary mr-1'
+            setAdminBtn.className = 'btn btn-sm btn-outline-primary mr-1 set-admin-btn'
             setAdminBtn.setAttribute('data-id', m.user_id.toString())
             setAdminBtn.textContent = t('yggdrasil-api.server.manage.set_admin')
             actionsEl.appendChild(setAdminBtn)
@@ -182,16 +199,16 @@ function loadMembers() {
           banIcon.className = 'fa fa-ban'
           banBtn.appendChild(banIcon)
           actionsEl.appendChild(banBtn)
-        }
 
-        const removeBtn = document.createElement('button')
-        removeBtn.className = 'btn btn-sm btn-outline-danger remove-member-btn'
-        removeBtn.setAttribute('data-id', m.user_id.toString())
-        removeBtn.setAttribute('title', t('yggdrasil-api.server.manage.remove'))
-        const removeIcon = document.createElement('i')
-        removeIcon.className = 'fa fa-trash'
-        removeBtn.appendChild(removeIcon)
-        actionsEl.appendChild(removeBtn)
+          const removeBtn = document.createElement('button')
+          removeBtn.className = 'btn btn-sm btn-outline-danger remove-member-btn'
+          removeBtn.setAttribute('data-id', m.user_id.toString())
+          removeBtn.setAttribute('title', t('yggdrasil-api.server.manage.remove'))
+          const removeIcon = document.createElement('i')
+          removeIcon.className = 'fa fa-trash'
+          removeBtn.appendChild(removeIcon)
+          actionsEl.appendChild(removeBtn)
+        }
       }
 
       tbody.appendChild(row)

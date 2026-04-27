@@ -173,7 +173,10 @@ function loadServerDetail(id: number) {
       if (userNameEl) userNameEl.textContent = userName
 
       if (roleBadgeEl) {
-        if (m.role === 'admin') {
+        if (m.role === 'owner') {
+          roleBadgeEl.classList.add('badge-warning')
+          roleBadgeEl.textContent = t('yggdrasil-api.server.manage.owner')
+        } else if (m.role === 'admin') {
           roleBadgeEl.classList.add('badge-primary')
           roleBadgeEl.textContent = t('yggdrasil-api.server.manage.admin')
         } else {

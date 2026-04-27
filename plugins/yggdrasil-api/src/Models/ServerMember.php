@@ -12,6 +12,10 @@ class ServerMember extends Model
     const STATUS_NORMAL = 'normal';
     const STATUS_BANNED = 'banned';
 
+    const ROLE_OWNER = 'owner';
+    const ROLE_ADMIN = 'admin';
+    const ROLE_MEMBER = 'member';
+
     protected $fillable = [
         'server_id',
         'user_id',
@@ -45,9 +49,34 @@ class ServerMember extends Model
         return $this->belongsTo(User::class, 'banned_by', 'uid');
     }
 
+    public function isOwner()
+    {
+        return $this->role === self::ROLE_OWNER;
+    }
+
     public function isAdmin()
     {
-        return $this->role === 'admin';
+        return $this->role === self::ROLE_ADMIN || $this->role === self::ROLE_OWNER;
+    }
+
+    public function isMember()
+    {
+        return $this->role === self::ROLE_MEMBER;
+    }
+
+    public function canManageMembers()
+    {
+        return $this->role === self::ROLE_ADMIN || $this->role === self::ROLE_OWNER;
+    }
+
+    public function canManageAdmins()
+    {
+        return $this->role === self::ROLE_OWNER;
+    }
+
+    public function canDissolveServer()
+    {
+        return $this->role === self::ROLE_OWNER;
     }
 
     public function isBanned()
