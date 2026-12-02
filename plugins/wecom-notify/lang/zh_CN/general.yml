@@ -1,0 +1,9 @@
+title: 企业微信通知
+description: 为外部程序提供统一的企业微信自建应用消息推送 API。
+sent: 发送成功
+errors:
+  disabled: 推送功能未启用
+  missing-key: 缺少 API Key
+  invalid-key: API Key 无效
+  invalid-json: 请求体不是合法的 JSON
+  too-large: 请求体过大

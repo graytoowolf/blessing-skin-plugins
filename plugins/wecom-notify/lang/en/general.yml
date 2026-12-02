@@ -1,0 +1,9 @@
+title: WeCom Notify
+description: Unified WeCom (WeChat Work) app message push API for external programs.
+sent: Sent successfully
+errors:
+  disabled: Push is disabled
+  missing-key: API key is missing
+  invalid-key: Invalid API key
+  invalid-json: Request body is not valid JSON
+  too-large: Request body is too large

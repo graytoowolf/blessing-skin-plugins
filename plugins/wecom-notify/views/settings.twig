@@ -1,0 +1,65 @@
+{% extends 'admin.base' %}
+
+{% block title %}{{ trans('WeCom\\Notify::general.title') }}{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-8">
+      {% if saved %}
+        <div class="alert alert-success">
+          <i class="fas fa-check icon"></i>
+          <span>{{ trans('WeCom\\Notify::config.saved') }}</span>
+        </div>
+      {% endif %}
+      {{ form|raw }}
+    </div>
+    <div class="col-md-4">
+      <div class="card card-info">
+        <div class="card-header">
+          <h3 class="card-title">API</h3>
+        </div>
+        <div class="card-body">
+          <p>GET / POST <code>/api/wecom/send</code></p>
+          <p>{{ trans('WeCom\\Notify::config.generate-key') }}</p>
+
+          {% if apiKey %}
+            <div class="callout callout-success">
+              <p>{{ trans('WeCom\\Notify::config.key-generated') }}：</p>
+              <code style="word-break: break-all;">{{ apiKey }}</code>
+            </div>
+          {% elseif keyMask %}
+            <p>API Key：<code>{{ keyMask }}</code></p>
+          {% elseif hasKey %}
+            <p>API Key：<code>****</code></p>
+          {% else %}
+            <p>API Key：<span class="text-muted">未生成</span></p>
+          {% endif %}
+
+          <form method="post">
+            {{ csrf_field() }}
+            <input type="hidden" name="action" value="generate_key">
+            <button type="submit" class="btn btn-warning btn-sm">
+              <i class="fas fa-key"></i>
+              {{ trans('WeCom\\Notify::config.generate-key') }}
+            </button>
+          </form>
+
+          {% if testResult %}
+            <div class="callout {{ testResult.success ? 'callout-success' : 'callout-danger' }}" style="margin-top: 10px;">
+              {{ testResult.message }}
+            </div>
+          {% endif %}
+
+          <form method="post" style="margin-top: 10px;">
+            {{ csrf_field() }}
+            <input type="hidden" name="action" value="test_send">
+            <button type="submit" class="btn btn-info btn-sm">
+              <i class="fas fa-paper-plane"></i>
+              {{ trans('WeCom\\Notify::config.test-send') }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

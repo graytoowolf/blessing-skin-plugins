@@ -1,0 +1,17 @@
+enabled: 启用推送
+enabled-label: 开启后 /api/wecom/send 接口可用
+corpid: 企业 ID（CorpID）
+corpsecret: 应用 Secret
+secret-placeholder: 留空表示保留原有 Secret
+agent_id: 应用 ID（AgentID）
+default_touser: 默认接收人
+default_msgtype: 默认消息类型
+timeout: 请求超时（秒）
+allow_all: 允许全员推送
+allow_all-label: 允许外部 API 使用 @all
+generate-key: 生成新的 API Key
+test-send: 测试推送（校验凭证）
+key-generated: 新的 API Key 已生成（仅此一次完整显示）
+test-ok: 凭证有效，Token 获取成功
+test-fail: 凭证校验失败
+saved: 设置已保存。

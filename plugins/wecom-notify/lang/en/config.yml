@@ -1,0 +1,17 @@
+enabled: Enable push
+enabled-label: When enabled, /api/wecom/send is available
+corpid: Corp ID
+corpsecret: App Secret
+secret-placeholder: Leave empty to keep the current secret
+agent_id: Agent ID
+default_touser: Default recipients
+default_msgtype: Default message type
+timeout: Request timeout (seconds)
+allow_all: Allow sending to all
+allow_all-label: Allow @all from the external API
+generate-key: Generate new API key
+test-send: Test push (verify credentials)
+key-generated: New API key generated (shown in full only once)
+test-ok: Credentials valid, token acquired
+test-fail: Credential check failed
+saved: Settings saved.

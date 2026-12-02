@@ -1,0 +1,19 @@
+{
+  "name": "wecom-notify",
+  "title": "WeCom\\Notify::general.title",
+  "version": "1.0.0",
+  "description": "WeCom\\Notify::general.description",
+  "author": "graytoowolf",
+  "namespace": "WeCom\\Notify",
+  "require": {
+    "blessing-skin-server": "^5|^6"
+  },
+  "enchants": {
+    "config": "Controllers\\SettingsController",
+    "icon": {
+      "fa": "paper-plane",
+      "faType": "fas",
+      "bg": "blue"
+    }
+  }
+}
