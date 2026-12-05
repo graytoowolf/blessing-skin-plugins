@@ -22,6 +22,7 @@ return function () {
     app()->singleton(TokenManager::class);
     app()->singleton(MessageSender::class);
     app()->singleton(MessageValidator::class);
+    app()->singleton(ApiKeyService::class);
 
     // --- Rate limiting: 30/min per API key, 60/min per IP ---
     RateLimiter::for('wecom-key', function ($request) {

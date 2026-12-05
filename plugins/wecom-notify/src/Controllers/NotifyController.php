@@ -4,6 +4,7 @@ namespace WeCom\Notify\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use WeCom\Notify\ApiKeyService;
 use WeCom\Notify\MessageSender;
 use WeCom\Notify\MessageValidator;
 use WeCom\Notify\Response;
@@ -16,7 +17,7 @@ use WeCom\Notify\WeComClientException;
  */
 class NotifyController
 {
-    public function send(Request $request, MessageValidator $validator, MessageSender $sender): JsonResponse
+    public function send(Request $request, MessageValidator $validator, MessageSender $sender, ApiKeyService $apiKeys): JsonResponse
     {
         if (!filter_var(option('wecom-notify.enabled', false), FILTER_VALIDATE_BOOLEAN)) {
             return Response::error(403, trans('WeCom\Notify::general.errors.disabled'), 403);
@@ -27,7 +28,7 @@ class NotifyController
             return Response::error(401, trans('WeCom\Notify::general.errors.missing-key'), 401);
         }
 
-        if (!hash_equals((string) option('wecom-notify.api_key_hash', ''), $key)) {
+        if (!$apiKeys->verify($key)) {
             return Response::error(401, trans('WeCom\Notify::general.errors.invalid-key'), 401);
         }
 
@@ -69,14 +70,14 @@ class NotifyController
         return Response::success(trans('WeCom\Notify::general.sent'), $result ?: null);
     }
 
-    public function health(): JsonResponse
+    public function health(ApiKeyService $apiKeys): JsonResponse
     {
         $enabled = filter_var(option('wecom-notify.enabled', false), FILTER_VALIDATE_BOOLEAN);
         $configured = $enabled
             && option('wecom-notify.corpid') !== null
             && option('wecom-notify.corpsecret', null, true) !== null
             && (int) option('wecom-notify.agent_id', 0) > 0
-            && option('wecom-notify.api_key_hash') !== null;
+            && $apiKeys->hasKey();
 
         return Response::make(0, 'ok', [
             'plugin' => 'wecom-notify',

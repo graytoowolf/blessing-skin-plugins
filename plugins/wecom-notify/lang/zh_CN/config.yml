@@ -10,8 +10,11 @@ timeout: 请求超时（秒）
 allow_all: 允许全员推送
 allow_all-label: 允许外部 API 使用 @all
 generate-key: 生成新的 API Key
+show-key: 查看当前 API Key
+key-generated: 新的 API Key 已生成
+key-shown: 当前 API Key
+confirm-regenerate: 生成新 Key 后旧 Key 立即失效，已接入的外部程序都会失败。确定继续？
 test-send: 测试推送（校验凭证）
-key-generated: 新的 API Key 已生成（仅此一次完整显示）
 test-ok: 凭证有效，Token 获取成功
 test-fail: 凭证校验失败
 saved: 设置已保存。

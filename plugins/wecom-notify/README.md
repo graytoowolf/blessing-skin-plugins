@@ -7,7 +7,7 @@ Blessing Skin 插件：为外部程序提供统一的企业微信（WeCom）自�
 - `GET/POST /api/wecom/send` 推送 text / markdown / textcard 消息
 - Bearer 认证（Header 优先），GET 兼容 `?key=` 查询参数
 - Access Token 自动获取、缓存（提前 300 秒刷新）、失效自动重试一次
-- 后台配置企业微信凭证，Secret 加密存储、API Key 只存哈希
+- 后台配置企业微信凭证，Secret 与 API Key 均加密存储
 - 内置限流（每 API Key 30 次/分钟，叠加宿主 IP 限流 60 次/分钟）
 - `GET /api/wecom/health` 公开健康检查
 
@@ -20,7 +20,7 @@ Blessing Skin 插件：为外部程序提供统一的企业微信（WeCom）自�
 后台 → 插件管理 → WeCom Notify（或侧栏「企业微信通知」）：
 
 1. 填写 CorpID、Secret、AgentID
-2. 点击「生成新的 API Key」——完整 Key 只显示一次
+2. 点击「生成新的 API Key」。之后可随时点击「查看当前 API Key」再次查看，无需重新生成
 3. 按需设置默认接收人、默认消息类型、超时、是否允许 `@all`
 4. 点击「测试推送」验证凭证
 
@@ -92,7 +92,8 @@ HTTP 状态码：200 成功 / 400 参数错误 / 401 认证失败 / 403 未启�
 
 - 正式部署请使用 HTTPS
 - `key` 查询参数可能进入访问日志，建议生产环境使用 Bearer Header
-- API Key 为 256-bit 随机值，仅显示一次，只保存哈希
+- API Key 为 256-bit 随机值，加密存储，管理员可在后台反复查看（仅管理员可见）
+- 点击「生成新的 API Key」会使旧 Key 立即失效，正在使用旧 Key 的程序需要同步更新
 
 ## 卸载
 

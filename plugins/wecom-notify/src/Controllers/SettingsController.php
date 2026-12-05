@@ -6,6 +6,7 @@ use App\Services\OptionForm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Option;
+use WeCom\Notify\ApiKeyService;
 use WeCom\Notify\TokenManager;
 use WeCom\Notify\WeComClientException;
 
@@ -14,10 +15,14 @@ class SettingsController
     /** Form field id prefix (PHP converts dots in POST keys to underscores). */
     public const FIELD = 'wecom_notify_';
 
-    public function render(Request $request)
+    public function render(Request $request, ApiKeyService $apiKeys)
     {
         if ($request->isMethod('post') && $request->input('action') === 'generate_key') {
-            return $this->generateKey();
+            return $this->generateKey($apiKeys);
+        }
+
+        if ($request->isMethod('post') && $request->input('action') === 'reveal_key') {
+            return $this->revealKey($apiKeys);
         }
 
         if ($request->isMethod('post') && $request->input('action') === 'test_send') {
@@ -67,18 +72,20 @@ class SettingsController
                 ->label(trans('WeCom\Notify::config.allow_all-label'));
         })->type('primary');
 
-        $apiKey = $request->session()->get('wecom-notify.generated_key');
-        $keyMask = option('wecom-notify.api_key_mask', '');
+        $generatedKey = $request->session()->get('wecom-notify.generated_key');
+        $apiKey = $generatedKey ?? $request->session()->get('wecom-notify.revealed_key');
+        $keyMask = $apiKeys->mask();
         $testResult = $request->session()->get('wecom-notify.test_result');
         $saved = $request->session()->get('wecom-notify.saved', false);
 
         return view('WeCom\Notify::settings', [
             'form' => $form,
             'apiKey' => $apiKey,
+            'keyIsNew' => $generatedKey !== null,
             'keyMask' => $keyMask,
             'testResult' => $testResult,
             'saved' => $saved,
-            'hasKey' => option('wecom-notify.api_key_hash') !== null,
+            'hasKey' => $apiKeys->hasKey(),
         ]);
     }
 
@@ -125,15 +132,31 @@ class SettingsController
         return filter_var($value, FILTER_VALIDATE_BOOLEAN);
     }
 
-    protected function generateKey()
+    protected function generateKey(ApiKeyService $apiKeys)
     {
-        $key = bin2hex(random_bytes(32)); // 64 hex chars, 256-bit
-
-        Option::set('wecom-notify.api_key_hash', $key);
-        Option::set('wecom-notify.api_key_mask', substr($key, 0, 4).'****'.substr($key, -4));
+        $key = $apiKeys->generate();
 
         return redirect()->to(url('admin/plugins/config/wecom-notify'))
             ->with('wecom-notify.generated_key', $key);
+    }
+
+    /**
+     * Show the existing key again. The key is stored encrypted (not
+     * hashed) precisely so it can be re-displayed to the admin — it
+     * is used by several external programs and losing it must not
+     * force a rotation.
+     */
+    protected function revealKey(ApiKeyService $apiKeys)
+    {
+        $key = $apiKeys->plaintext();
+
+        if ($key === null) {
+            return redirect()->to(url('admin/plugins/config/wecom-notify'))
+                ->with('wecom-notify.revealed_key', '');
+        }
+
+        return redirect()->to(url('admin/plugins/config/wecom-notify'))
+            ->with('wecom-notify.revealed_key', $key);
     }
 
     protected function testSend(Request $request)

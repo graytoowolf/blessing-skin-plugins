@@ -10,8 +10,11 @@ timeout: Request timeout (seconds)
 allow_all: Allow sending to all
 allow_all-label: Allow @all from the external API
 generate-key: Generate new API key
+show-key: Show current API key
+key-generated: New API key generated
+key-shown: Current API key
+confirm-regenerate: Generating a new key invalidates the old one; all connected external programs will fail. Continue?
 test-send: Test push (verify credentials)
-key-generated: New API key generated (shown in full only once)
 test-ok: Credentials valid, token acquired
 test-fail: Credential check failed
 saved: Settings saved.

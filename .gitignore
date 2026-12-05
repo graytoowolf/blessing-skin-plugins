@@ -9,3 +9,4 @@ plugins/*/assets/**/*.map
 composer.lock
 yarn-error.log
 docs
+SHARED/
